@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eventos</title>
+</head>
+<body>
+
+<h1>📁 Mis Eventos</h1>
+
+<!-- crear evento -->
+<form action="/eventos" method="POST">
+    <input name="nombre" placeholder="Nombre del evento">
+    <button>Crear</button>
+</form>
+
+<hr>
+
+<!-- lista eventos -->
+<ul>
+    <% eventos.forEach(e => { %>
+        <li>
+            <a href="/eventos/<%= e.id %>">
+                <%= e.nombre %>
+            </a>
+        </li>
+    <% }) %>
+</ul>
+
+</body>
+</html>

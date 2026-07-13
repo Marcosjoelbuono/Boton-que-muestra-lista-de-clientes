@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <h1>Cuentas Claras</h1>
+
+    <h2>Iniciar sesión</h2>
+
+    <form action="/login" method="POST">
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Correo electrónico"
+            required>
+
+        <br><br>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Contraseña"
+            required>
+
+        <br><br>
+
+        <button type="submit">
+            Ingresar
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/register">
+        Crear una cuenta
+    </a>
+
+</body>
+</html>

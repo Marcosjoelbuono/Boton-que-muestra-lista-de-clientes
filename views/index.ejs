@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CuentasClaras</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<h1>Cuentas Claras</h1>
+
+<!-- AGREGAR CLIENTE -->
+<form action="/clientes" method="POST">
+    <input name="nombre" placeholder="Nombre del cliente" required>
+    <button type="submit">Agregar</button>
+</form>
+
+<hr>
+
+<!-- 🔹 DIVIDIR GASTOS (SOLO 1 VEZ) -->
+<form action="/clientes/dividir" method="POST">
+
+    <input name="monto" placeholder="Monto total del evento" required>
+
+    <button type="submit">Dividir gastos</button>
+
+</form>
+
+<hr>
+
+<!-- LISTA -->
+<ul>
+    <% clientes.forEach(function(c){ %>
+
+        <li>
+            <strong><%= c.nombre %></strong>
+            - Deuda: $<%= c.deuda %>
+            - Pago: <%= c.pago == 1 ? "Pagó" : "No pagó" %>
+
+            <form action="/clientes/delete" method="POST" style="display:inline;">
+                <input type="hidden" name="id" value="<%= c.id %>">
+                <button type="submit">X</button>
+            </form>
+
+            <form action="/clientes/pago" method="POST" style="display:inline;">
+                <input type="hidden" name="id" value="<%= c.id %>">
+                <input type="hidden" name="pago" value="<%= c.pago %>">
+                <button type="submit">Cambiar pago</button>
+            </form>
+
+        </li>
+
+    <% }) %>
+</ul>
+<hr>
+
+
+
+</body>
+</html>

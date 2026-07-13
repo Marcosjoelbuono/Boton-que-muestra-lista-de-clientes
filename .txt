@@ -1,0 +1,247 @@
+CUENTASCLARAS — ESTRUCTURA COMPLETA DEL PROYECTO
+==============================================
+
+NOMBRE:
+CuentasClaras
+
+ESLOGAN:
+Cuentas claras conservan la amistad
+
+
+------------------------------------------------
+FASE 1 — MVP LOCAL (SIN BASE DE DATOS)
+Objetivo: que funcione en una sola PC / navegador
+------------------------------------------------
+
+TECNOLOGÍAS:
+- HTML
+- CSS
+- JavaScript
+
+ARCHIVOS:
+- index.html
+- style.css
+- script.js
+
+FUNCIONES PRINCIPALES:
+✅ ❌
+1. Gestión de personas ✅
+- Agregar persona
+- Borrar persona
+- Mostrar / ocultar lista
+
+2. División de gastos ✅
+- Input monto total
+- Dividir entre participantes
+- Mostrar cuánto debe cada uno
+
+3. Ajustes manuales
+- Editar deuda individual
+- Sumar extra
+- Restar descuento
+
+4. Estado de pago
+- Pendiente
+- Pagó
+- Confirmado
+
+5. Múltiples eventos locales
+- Cumpleaños
+- Asado
+- Viaje
+- Alquiler
+
+ESTRUCTURA DE DATOS:
+
+let eventos = [
+ {
+   nombreEvento: "Cumple Juan",
+   clientes: [
+     {
+       nombre: "Ana",
+       deuda: 3000,
+       pago: false
+     }
+   ]
+ }
+];
+
+
+------------------------------------------------
+FASE 2 — GUARDADO LOCAL (LOCALSTORAGE)
+Objetivo: que no se pierda al cerrar navegador
+------------------------------------------------
+
+AGREGAR:
+
+- Guardar eventos
+- Cargar eventos al abrir
+- Mantener estados de pago
+- Mantener montos
+
+USAR:
+
+localStorage.setItem(...)
+localStorage.getItem(...)
+
+
+------------------------------------------------
+FASE 3 — APP MÁS PROFESIONAL
+Objetivo: experiencia buena en celular
+------------------------------------------------
+
+MEJORAS:
+
+- Responsive móvil
+- Diseño moderno
+- Colores
+- Animaciones suaves
+- Botones claros
+- Íconos
+- Tema oscuro opcional
+
+
+------------------------------------------------
+FASE 4 — MOMENTO CORRECTO PARA BASE DE DATOS
+CUANDO NECESITES:
+------------------------------------------------
+
+- Abrir desde otro celular
+- Compartir lista con amigos
+- Usuarios reales
+- Login
+- Roles reales
+- Historial real
+- Datos online
+- Notificaciones reales
+
+
+------------------------------------------------
+FASE 5 — BACKEND + BASE DE DATOS
+------------------------------------------------
+
+FRONTEND:
+- HTML/CSS/JS
+o luego React
+
+BACKEND:
+- Node.js + Express
+
+BASE DE DATOS:
+- SQLite (simple)
+o PostgreSQL (pro)
+
+TABLAS:
+
+usuarios
+- id
+- nombre
+- email
+- password
+
+eventos
+- id
+- nombreEvento
+- creadorId
+
+participantes
+- id
+- eventoId
+- usuarioId
+- deuda
+- pago
+
+pagos
+- id
+- participanteId
+- fecha
+- confirmado
+
+
+------------------------------------------------
+FASE 6 — ROLES REALES
+------------------------------------------------
+
+ADMIN (creador lista):
+- editar montos
+- agregar personas
+- borrar personas
+- confirmar pagos
+- cerrar evento
+
+PARTICIPANTE:
+- ver su deuda
+- marcar pagué
+- ver alias/cbu
+
+PRIVACIDAD:
+- participantes NO ven deuda ajena
+- participantes NO ven quién no pagó
+- admin sí ve todo
+
+
+------------------------------------------------
+FASE 7 — FUNCIONES AVANZADAS
+------------------------------------------------
+
+- Alias / CBU
+- Link MercadoPago
+- Fecha límite
+- Recordatorios automáticos
+- Historial pagos
+- Exportar PDF
+- QR para pagar
+- Chat interno
+
+
+------------------------------------------------
+FASE 8 — MONETIZACIÓN FUTURA (opcional)
+------------------------------------------------
+
+- versión premium grupos grandes
+- comisiones pagos integrados
+- empresas / eventos
+- suscripción admin pro
+
+
+------------------------------------------------
+ORDEN RECOMENDADO REALISTA
+------------------------------------------------
+
+AHORA:
+1. Monto total
+2. Dividir gastos
+3. Editar deuda
+4. Pagó / pendiente
+
+DESPUÉS:
+5. localStorage
+6. Múltiples eventos
+7. Diseño lindo
+
+RECIÉN DESPUÉS:
+8. Base de datos
+9. Login
+10. Roles reales
+
+
+------------------------------------------------
+REGLA DE ORO
+------------------------------------------------
+
+Primero:
+QUE FUNCIONE
+
+Después:
+QUE SE VEA LINDO
+
+Después:
+QUE ESCALE
+
+
+------------------------------------------------
+FRASE DEL PROYECTO
+------------------------------------------------
+
+CuentasClaras:
+dividir gastos sin dividir amistades.

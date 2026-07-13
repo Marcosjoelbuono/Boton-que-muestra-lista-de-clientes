@@ -1,0 +1,49 @@
+const Eventos = require("../models/eventosModel");
+const Clientes = require("../models/clientesModel");
+
+// 🔹 Mostrar lista de eventos
+function getEventos(req, res) {
+
+    Eventos.getEventos((err, eventos) => {
+
+        if (err) {
+            return res.status(500).send("Error");
+        }
+
+        res.render("eventos", { eventos });
+
+    });
+
+}
+
+// crear evento
+function createEvento(req, res) {
+
+    const { nombre } = req.body;
+
+    Eventos.createEvento(nombre, (err) => {
+        if (err) return res.status(500).send("Error");
+
+        res.redirect("/eventos");
+    });
+}
+
+// entrar a evento
+function getEvento(req, res) {
+
+    const id = req.params.id;
+
+    Eventos.getEvento(id, (err, evento) => {
+
+        if (err) return res.status(500).send("Error");
+
+        res.render("evento", { evento });
+    });
+}
+
+
+module.exports = {
+    getEventos,
+    createEvento,
+    getEvento
+};
