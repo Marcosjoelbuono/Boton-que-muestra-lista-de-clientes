@@ -35,15 +35,25 @@ function getEvento(req, res) {
 
     Eventos.getEvento(id, (err, evento) => {
 
-        if (err) return res.status(500).send("Error");
+        if (err) {
+            console.log("ERROR en Eventos.getEvento:", err);
+            return res.status(500).send("Error");
+        }
 
-        res.render("evento", { evento });
+        Clientes.getByEvento(id, (err, clientes) => {
+
+            if (err) {
+                console.log("ERROR en Clientes.getByEvento:", err);
+                return res.status(500).send("Error");
+            }
+
+            res.render("evento", { evento, clientes });
+        });
     });
 }
-
-
 module.exports = {
     getEventos,
     createEvento,
     getEvento
+    
 };

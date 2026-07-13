@@ -1,173 +1,82 @@
 const Clientes = require("../models/clientesModel");
 
-// 🔹 ver clientes
-function getClientes(req, res) {
-
-    Clientes.getClientes((err, clientes) => {
-        if (err) {
-            return res.status(500).send("Error al obtener clientes");
-        }
-
-        res.render("index", { clientes });
-    });
-}
-
-
-// 🔹 agregar cliente
 function addCliente(req, res) {
-
     const { nombre, deuda, pago } = req.body;
-    const evento_id = req.params.id || req.body.evento_id;
+    const evento_id = req.params.id;
 
     if (!nombre || !evento_id) {
         return res.status(400).send("Faltan datos");
     }
 
     Clientes.addCliente(nombre, deuda, pago, evento_id, (err) => {
-        if (err) {
-            return res.status(500).send("Error al agregar cliente");
-        }
-
+        if (err) return res.status(500).send("Error al agregar cliente");
         res.redirect("/eventos/" + evento_id);
     });
 }
 
-
-// 🔹 borrar cliente
 function deleteCliente(req, res) {
-
     const { id } = req.body;
+    const evento_id = req.params.id;
 
     Clientes.deleteCliente(id, (err) => {
-        if (err) {
-            return res.status(500).send("Error al borrar cliente");
-        }
-
-        res.redirect("/clientes");
+        if (err) return res.status(500).send("Error al borrar cliente");
+        res.redirect("/eventos/" + evento_id);
     });
 }
 
-
-// 🔹 cambiar pago (toggle)
 function togglePago(req, res) {
-
     const { id, pago } = req.body;
-
+    const evento_id = req.params.id;
     const nuevoEstado = pago == 1 ? 0 : 1;
 
     Clientes.updatePago(id, nuevoEstado, (err) => {
-        if (err) {
-            return res.status(500).send("Error al actualizar pago");
-        }
-
-        res.redirect("/clientes");
+        if (err) return res.status(500).send("Error al actualizar pago");
+        res.redirect("/eventos/" + evento_id);
     });
 }
 
-
-// 🔹 actualizar deuda
 function updateDeuda(req, res) {
-
     const { id, deuda } = req.body;
+    const evento_id = req.params.id;
 
     Clientes.updateDeuda(id, deuda, (err) => {
-        if (err) {
-            return res.status(500).send("Error al actualizar deuda");
-        }
-
-        res.redirect("/clientes");
+        if (err) return res.status(500).send("Error al actualizar deuda");
+        res.redirect("/eventos/" + evento_id);
     });
 }
 
 function dividirGastos(req, res) {
-
     const monto = Number(req.body.monto);
+    const evento_id = req.params.id;
 
-    Clientes.getClientes((err, clientes) => {
-
-        if (err) {
-            return res.status(500).send("Error");
-        }
-
-        
-       // Solo los que no pagaron
-const participantes = clientes.filter(c =>
-    c.pago === 0 || c.pago === "0" || !c.pago
-);
-
-const cantidad = participantes.length;
-
-if (cantidad === 0) {
-    return res.redirect("/clientes");
-}
-
-const division = monto / cantidad;
-
-let pendientes = clientes.length;
-
-clientes.forEach((c) => {
-
-    let deudaNueva = 0;
-
-    if (
-        c.pago === 0 ||
-        c.pago === "0" ||
-        !c.pago
-    ) {
-        deudaNueva = division;
-    }
-
-    console.log("Actualizando:", c.nombre, deudaNueva);
-
-    Clientes.updateDeuda(c.id, deudaNueva, (err) => {
-
-        if (err) {
-            console.log(err);
-        }
-
-        pendientes--;
-
-        if (pendientes === 0) {
-            console.log("Todas las deudas actualizadas");
-            res.redirect("/clientes");
-        }
-    }) 
-    });
-
-});
-}
-    
-
-
-function getEvento(req, res) {
-
-    const id = req.params.id;
-
-    Eventos.getEvento(id, (err, evento) => {
-
+    Clientes.getByEvento(evento_id, (err, clientes) => {
         if (err) return res.status(500).send("Error");
 
-        Clientes.getByEvento(id, (err, clientes) => {
+        const participantes = clientes.filter(c => c.pago === 0 || c.pago === "0" || !c.pago);
+        const cantidad = participantes.length;
 
-            if (err) return res.status(500).send("Error");
+        if (cantidad === 0) return res.redirect("/eventos/" + evento_id);
 
-            res.render("evento", {
-                evento,
-                clientes
+        const division = monto / cantidad;
+        let pendientes = clientes.length;
+
+        clientes.forEach((c) => {
+            let deudaNueva = 0;
+            if (c.pago === 0 || c.pago === "0" || !c.pago) deudaNueva = division;
+
+            Clientes.updateDeuda(c.id, deudaNueva, (err) => {
+                if (err) console.log(err);
+                pendientes--;
+                if (pendientes === 0) res.redirect("/eventos/" + evento_id);
             });
         });
     });
 }
 
 module.exports = {
-    getClientes,
     addCliente,
     deleteCliente,
     togglePago,
     updateDeuda,
-    dividirGastos,
-    getEvento
-   
+    dividirGastos
 };
-
-

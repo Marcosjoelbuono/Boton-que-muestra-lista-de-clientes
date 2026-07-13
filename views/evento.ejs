@@ -20,7 +20,7 @@
             <%= c.nombre %> - $<%= c.deuda %>
 
             <form action="/clientes/pago" method="POST">
-                <input type="hidden" name="id" value="<%= c.id %>">
+               
                 <button>Cambiar pago</button>
             </form>
         </li>
@@ -42,9 +42,9 @@
 
 <h3>💰 Dividir gastos</h3>
 
-<form action="/clientes/dividir" method="POST">
+<form action="/eventos/<%= evento.id %>/clientes/dividir" method="POST">
     <input name="monto">
-    <input type="hidden" name="evento_id" value="<%= evento.id %>">
+    
     <button>Dividir</button>
 </form>
 
