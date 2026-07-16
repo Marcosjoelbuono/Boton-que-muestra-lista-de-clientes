@@ -51,9 +51,18 @@ function getEvento(req, res) {
         });
     });
 }
+
+function deleteEvento(req, res) {
+    const id = req.params.id;
+    Eventos.deleteEvento(id, (err) => {
+        if (err) return res.status(500).send("Error al borrar evento");
+        res.redirect("/eventos");
+    });
+}
+
 module.exports = {
     getEventos,
     createEvento,
-    getEvento
-    
+    getEvento,
+    deleteEvento
 };

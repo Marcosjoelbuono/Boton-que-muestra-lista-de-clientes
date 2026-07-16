@@ -17,12 +17,19 @@
     <% clientes.forEach(c => { %>
 
         <li>
-            <%= c.nombre %> - $<%= c.deuda %>
+              <%= c.nombre %> - $<%= c.deuda %>
+               <strong><%= (c.pago == 1) ? "✅ Pagó" : "❌ No pagó" %></strong>
 
-            <form action="/clientes/pago" method="POST">
-               
-                <button>Cambiar pago</button>
-            </form>
+                <form action="/eventos/<%= evento.id %>/clientes/pago" method="POST" style="display:inline">
+                     <input type="hidden" name="id" value="<%= c.id %>">
+                     <input type="hidden" name="pago" value="<%= c.pago %>">
+                     <button>Cambiar pago</button>
+                </form>
+
+                <form action="/eventos/<%= evento.id %>/clientes/delete" method="POST" style="display:inline">
+                      <input type="hidden" name="id" value="<%= c.id %>">
+                   <button>🗑 Eliminar</button>
+                </form>
         </li>
 
     <% }) %>
@@ -34,7 +41,6 @@
 
 <form action="/eventos/<%= evento.id %>/clientes" method="POST">
     <input name="nombre">
-    <input type="hidden" name="evento_id" value="<%= evento.id %>">
     <button>Agregar</button>
 </form>
 
@@ -44,7 +50,6 @@
 
 <form action="/eventos/<%= evento.id %>/clientes/dividir" method="POST">
     <input name="monto">
-    
     <button>Dividir</button>
 </form>
 

@@ -12,5 +12,6 @@ router.post("/eventos", eventosController.createEvento);
 // entrar a evento
 router.get("/eventos/:id", eventosController.getEvento);
 
+router.post("/eventos/:id/delete", eventosController.deleteEvento);
 
 module.exports = router;

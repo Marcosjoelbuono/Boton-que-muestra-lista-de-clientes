@@ -22,6 +22,10 @@
             <a href="/eventos/<%= e.id %>">
                 <%= e.nombre %>
             </a>
+
+            <form action="/eventos/<%= e.id %>/delete" method="POST" style="display:inline">
+                <button>🗑 Eliminar evento</button>
+            </form>
         </li>
     <% }) %>
 </ul>

@@ -21,10 +21,16 @@ function getEvento(id, callback) {
     db.get("SELECT * FROM eventos WHERE id = ?", [id], callback);
 }
 
-
+function deleteEvento(id, callback) {
+    db.run("DELETE FROM clientes WHERE evento_id = ?", [id], (err) => {
+        if (err) return callback(err);
+        db.run("DELETE FROM eventos WHERE id = ?", [id], callback);
+    });
+}
 
 module.exports = {
     getEventos,
     createEvento,
-    getEvento
+    getEvento,
+    deleteEvento
 };
