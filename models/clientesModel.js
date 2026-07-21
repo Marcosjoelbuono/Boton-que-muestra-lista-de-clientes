@@ -1,35 +1,34 @@
-const db = require("../database/db");
+const pool = require("../database/db");
 
 // 🔹 Traer todos los clientes
 function getClientes(callback) {
-    db.all("SELECT * FROM clientes", [], (err, rows) => {
-        callback(err, rows);
-    });
+    pool.query("SELECT * FROM clientes")
+        .then((result) => callback(null, result.rows))
+        .catch((err) => callback(err));
 }
 
 // 🔹 Agregar cliente
 function addCliente(nombre, deuda, pago, evento_id, callback) {
-    db.run(
-        "INSERT INTO clientes (nombre, deuda, pago, evento_id) VALUES (?, ?, ?, ?)",
-        [nombre, deuda, pago, evento_id],
-        function (err) {
-            callback(err, this.lastID);
-        }
-    );
+    pool.query(
+        "INSERT INTO clientes (nombre, deuda, pago, evento_id) VALUES ($1, $2, $3, $4) RETURNING id",
+        [nombre, deuda, pago, evento_id]
+    )
+        .then((result) => callback(null, result.rows[0].id))
+        .catch((err) => callback(err));
 }
 
 // 🔹 Borrar cliente
 function deleteCliente(id, callback) {
-    db.run("DELETE FROM clientes WHERE id = ?", [id], callback);
+    pool.query("DELETE FROM clientes WHERE id = $1", [id])
+        .then(() => callback(null))
+        .catch((err) => callback(err));
 }
 
 // 🔹 Actualizar pago
 function updatePago(id, pago, callback) {
-    db.run(
-        "UPDATE clientes SET pago = ? WHERE id = ?",
-        [pago, id],
-        callback
-    );
+    pool.query("UPDATE clientes SET pago = $1 WHERE id = $2", [pago, id])
+        .then(() => callback(null))
+        .catch((err) => callback(err));
 }
 
 // 🔹 Actualizar deuda
@@ -37,24 +36,19 @@ function updateDeuda(id, deuda, callback) {
 
     console.log("UPDATE:", id, deuda);
 
-    db.run(
-        "UPDATE clientes SET deuda = ? WHERE id = ?",
-        [deuda, id],
-        function (err) {
-
-            console.log("Filas modificadas:", this.changes);
-
-            callback(err);
-        }
-    );
+    pool.query("UPDATE clientes SET deuda = $1 WHERE id = $2", [deuda, id])
+        .then((result) => {
+            console.log("Filas modificadas:", result.rowCount);
+            callback(null);
+        })
+        .catch((err) => callback(err));
 }
 
+// 🔹 Traer clientes de un evento puntual
 function getByEvento(evento_id, callback) {
-    db.all(
-        "SELECT * FROM clientes WHERE evento_id = ?",
-        [evento_id],
-        callback
-    );
+    pool.query("SELECT * FROM clientes WHERE evento_id = $1", [evento_id])
+        .then((result) => callback(null, result.rows))
+        .catch((err) => callback(err));
 }
 
 module.exports = {
@@ -64,5 +58,4 @@ module.exports = {
     updatePago,
     updateDeuda,
     getByEvento
-
 };
