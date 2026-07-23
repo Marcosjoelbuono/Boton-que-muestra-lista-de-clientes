@@ -34,6 +34,9 @@ app.use(eventosRoutes);
 const usuariosRoutes = require("./routes/usuarios");
 app.use(usuariosRoutes);
 
+const amistadesRoutes = require("./routes/amistades");
+app.use(amistadesRoutes);
+
 // Página principal (opcional)
 app.get("/", (req, res) => {
     res.redirect("/login");

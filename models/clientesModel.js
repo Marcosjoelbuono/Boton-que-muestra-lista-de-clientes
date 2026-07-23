@@ -51,11 +51,22 @@ function getByEvento(evento_id, callback) {
         .catch((err) => callback(err));
 }
 
+function getMiParticipacion(evento_id, usuario_id, callback) {
+    pool.query(
+        "SELECT * FROM clientes WHERE evento_id = $1 AND usuario_id = $2",
+        [evento_id, usuario_id]
+    )
+        .then((result) => callback(null, result.rows[0]))
+        .catch((err) => callback(err));
+}
+
 module.exports = {
     getClientes,
     addCliente,
     deleteCliente,
     updatePago,
     updateDeuda,
-    getByEvento
+    getByEvento,
+    getMiParticipacion
+
 };

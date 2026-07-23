@@ -8,10 +8,10 @@ function getEventos(callback) {
 }
 
 // crear evento
-function createEvento(nombre, callback) {
+function createEvento(nombre, creador_id, callback) {
     pool.query(
-        "INSERT INTO eventos (nombre) VALUES ($1) RETURNING id",
-        [nombre]
+        "INSERT INTO eventos (nombre, creador_id) VALUES ($1, $2) RETURNING id",
+        [nombre, creador_id]
     )
         .then((result) => callback(null, result.rows[0].id))
         .catch((err) => callback(err));
@@ -32,8 +32,20 @@ function deleteEvento(id, callback) {
         .catch((err) => callback(err));
 }
 
+function getEventosDeUsuario(usuario_id, callback) {
+    pool.query(
+        `SELECT DISTINCT eventos.* FROM eventos
+         LEFT JOIN clientes ON clientes.evento_id = eventos.id
+         WHERE eventos.creador_id = $1 OR clientes.usuario_id = $1`,
+        [usuario_id]
+    )
+        .then((result) => callback(null, result.rows))
+        .catch((err) => callback(err));
+}
+
 module.exports = {
     getEventos,
+    getEventosDeUsuario,
     createEvento,
     getEvento,
     deleteEvento

@@ -37,6 +37,39 @@ async function crearTablas() {
             evento_id INTEGER
         );
     `);
+
+    await pool.query(`
+        ALTER TABLE eventos ADD COLUMN IF NOT EXISTS creador_id INTEGER;
+    `);
+
+    await pool.query(`
+        ALTER TABLE clientes ADD COLUMN IF NOT EXISTS usuario_id INTEGER;
+    `);
+
+    await pool.query(`
+        ALTER TABLE clientes ADD COLUMN IF NOT EXISTS comprobante TEXT;
+    `);
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS amistades (
+            id SERIAL PRIMARY KEY,
+            usuario_id INTEGER NOT NULL,
+            amigo_id INTEGER NOT NULL,
+            estado TEXT NOT NULL DEFAULT 'pendiente'
+        );
+    `);
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS notificaciones (
+            id SERIAL PRIMARY KEY,
+            usuario_id INTEGER NOT NULL,
+            mensaje TEXT NOT NULL,
+            leida INTEGER DEFAULT 0,
+            evento_id INTEGER,
+            fecha TIMESTAMP DEFAULT NOW()
+        );
+    `);
+
 }
 
 crearTablas()

@@ -11,47 +11,58 @@
 
 <hr>
 
-<h3>👥 Personas</h3>
+<% if (esCreador) { %>
 
-<ul>
-    <% clientes.forEach(c => { %>
+    <h3>👥 Personas (vista de creador)</h3>
 
-        <li>
-              <%= c.nombre %> - $<%= c.deuda %>
-               <strong><%= (c.pago == 1) ? "✅ Pagó" : "❌ No pagó" %></strong>
+    <ul>
+        <% clientes.forEach(c => { %>
+            <li>
+                <%= c.nombre %> - $<%= c.deuda %>
+                — <strong><%= (c.pago == 1) ? "✅ Pagó" : "❌ No pagó" %></strong>
 
                 <form action="/eventos/<%= evento.id %>/clientes/pago" method="POST" style="display:inline">
-                     <input type="hidden" name="id" value="<%= c.id %>">
-                     <input type="hidden" name="pago" value="<%= c.pago %>">
-                     <button>Cambiar pago</button>
+                    <input type="hidden" name="id" value="<%= c.id %>">
+                    <input type="hidden" name="pago" value="<%= c.pago %>">
+                    <button>Cambiar pago</button>
                 </form>
 
                 <form action="/eventos/<%= evento.id %>/clientes/delete" method="POST" style="display:inline">
-                      <input type="hidden" name="id" value="<%= c.id %>">
-                   <button>🗑 Eliminar</button>
+                    <input type="hidden" name="id" value="<%= c.id %>">
+                    <button>🗑 Eliminar</button>
                 </form>
-        </li>
+            </li>
+        <% }) %>
+    </ul>
 
-    <% }) %>
-</ul>
+    <hr>
 
-<hr>
+    <h3>➕ Agregar persona al evento</h3>
+    <form action="/eventos/<%= evento.id %>/clientes" method="POST">
+        <input name="nombre">
+        <button>Agregar</button>
+    </form>
 
-<h3>➕ Agregar persona al evento</h3>
+    <hr>
 
-<form action="/eventos/<%= evento.id %>/clientes" method="POST">
-    <input name="nombre">
-    <button>Agregar</button>
-</form>
+    <h3>💰 Dividir gastos</h3>
+    <form action="/eventos/<%= evento.id %>/clientes/dividir" method="POST">
+        <input name="monto">
+        <button>Dividir</button>
+    </form>
 
-<hr>
+<% } else { %>
 
-<h3>💰 Dividir gastos</h3>
+    <h3>Tu parte en este evento</h3>
 
-<form action="/eventos/<%= evento.id %>/clientes/dividir" method="POST">
-    <input name="monto">
-    <button>Dividir</button>
-</form>
+    <% if (miParticipacion) { %>
+        <p>Debés: $<%= miParticipacion.deuda %></p>
+        <p>Estado: <strong><%= (miParticipacion.pago == 1) ? "✅ Pagó" : "⏳ Pendiente" %></strong></p>
+    <% } else { %>
+        <p>Todavía no tenés un monto asignado en este evento.</p>
+    <% } %>
+
+<% } %>
 
 </body>
 </html>

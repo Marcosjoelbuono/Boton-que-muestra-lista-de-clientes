@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amistades</title>
+</head>
+<body>
+
+<a href="/eventos">⬅ Volver a eventos</a>
+
+<h1>👥 Amistades</h1>
+
+<% if (mensaje) { %>
+    <p style="color:red"><%= mensaje %></p>
+<% } %>
+
+<h3>➕ Agregar amigo</h3>
+<form action="/amistades/solicitar" method="POST">
+    <input name="email" placeholder="Email del usuario" type="email" required>
+    <button>Enviar solicitud</button>
+</form>
+
+<hr>
+
+<h3>📩 Solicitudes pendientes</h3>
+<% if (solicitudes.length === 0) { %>
+    <p>No tenés solicitudes pendientes.</p>
+<% } %>
+<ul>
+    <% solicitudes.forEach(s => { %>
+        <li>
+            <%= s.nombre %> (<%= s.email %>)
+            <form action="/amistades/responder" method="POST" style="display:inline">
+                <input type="hidden" name="id" value="<%= s.id %>">
+                <input type="hidden" name="accion" value="aceptar">
+                <button>✅ Aceptar</button>
+            </form>
+            <form action="/amistades/responder" method="POST" style="display:inline">
+                <input type="hidden" name="id" value="<%= s.id %>">
+                <input type="hidden" name="accion" value="rechazar">
+                <button>❌ Rechazar</button>
+            </form>
+        </li>
+    <% }) %>
+</ul>
+
+<hr>
+
+<h3>✅ Mis amigos</h3>
+<% if (amigos.length === 0) { %>
+    <p>Todavía no tenés amigos agregados.</p>
+<% } %>
+<ul>
+    <% amigos.forEach(a => { %>
+        <li><%= a.nombre %> (<%= a.email %>)</li>
+    <% }) %>
+</ul>
+
+</body>
+</html>
