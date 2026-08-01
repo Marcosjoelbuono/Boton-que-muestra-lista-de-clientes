@@ -70,6 +70,30 @@ async function crearTablas() {
         );
     `);
 
+    await pool.query(`
+        ALTER TABLE clientes ADD COLUMN IF NOT EXISTS oculto INTEGER DEFAULT 0;
+    `);
+
+    await pool.query(`
+        ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS verificado INTEGER DEFAULT 0;
+    `);
+
+    await pool.query(`
+        ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS token_verificacion TEXT;
+    `);
+
+    await pool.query(`
+        ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS token_reset TEXT;
+    `);
+
+    await pool.query(`
+        ALTER TABLE eventos ADD COLUMN IF NOT EXISTS creado_en TIMESTAMP DEFAULT NOW();
+    `);
+
+    await pool.query(`
+        ALTER TABLE eventos ADD COLUMN IF NOT EXISTS eliminado INTEGER DEFAULT 0;
+    `);
+
 }
 
 crearTablas()

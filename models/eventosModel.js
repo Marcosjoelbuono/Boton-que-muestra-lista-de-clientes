@@ -34,12 +34,39 @@ function deleteEvento(id, callback) {
 
 function getEventosDeUsuario(usuario_id, callback) {
     pool.query(
-        `SELECT DISTINCT eventos.* FROM eventos
+        `SELECT DISTINCT eventos.*, (eventos.creador_id = $1) AS es_creador
+         FROM eventos
          LEFT JOIN clientes ON clientes.evento_id = eventos.id
-         WHERE eventos.creador_id = $1 OR clientes.usuario_id = $1`,
+         WHERE eventos.eliminado = 0
+           AND (eventos.creador_id = $1
+                OR (clientes.usuario_id = $1 AND (clientes.oculto IS NULL OR clientes.oculto = 0)))`,
         [usuario_id]
     )
         .then((result) => callback(null, result.rows))
+        .catch((err) => callback(err));
+}
+
+function getEventosCreadosPor(usuario_id, callback) {
+    pool.query("SELECT id FROM eventos WHERE creador_id = $1", [usuario_id])
+        .then((result) => callback(null, result.rows))
+        .catch((err) => callback(err));
+}
+
+function getHistorialDeUsuario(usuario_id, callback) {
+    pool.query(
+        `SELECT DISTINCT eventos.* FROM eventos
+         LEFT JOIN clientes ON clientes.evento_id = eventos.id
+         WHERE eventos.creador_id = $1 OR clientes.usuario_id = $1
+         ORDER BY eventos.creado_en DESC`,
+        [usuario_id]
+    )
+        .then((result) => callback(null, result.rows))
+        .catch((err) => callback(err));
+}
+
+function marcarEliminado(id, callback) {
+    pool.query("UPDATE eventos SET eliminado = 1 WHERE id = $1", [id])
+        .then(() => callback(null))
         .catch((err) => callback(err));
 }
 
@@ -48,5 +75,8 @@ module.exports = {
     getEventosDeUsuario,
     createEvento,
     getEvento,
-    deleteEvento
+    deleteEvento,
+    getEventosCreadosPor,
+    getHistorialDeUsuario,
+    marcarEliminado
 };

@@ -8,10 +8,10 @@ function getClientes(callback) {
 }
 
 // 🔹 Agregar cliente
-function addCliente(nombre, deuda, pago, evento_id, callback) {
+function addCliente(nombre, deuda, pago, evento_id, usuario_id, callback) {
     pool.query(
-        "INSERT INTO clientes (nombre, deuda, pago, evento_id) VALUES ($1, $2, $3, $4) RETURNING id",
-        [nombre, deuda, pago, evento_id]
+        "INSERT INTO clientes (nombre, deuda, pago, evento_id, usuario_id) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+        [nombre, deuda, pago, evento_id, usuario_id]
     )
         .then((result) => callback(null, result.rows[0].id))
         .catch((err) => callback(err));
@@ -60,6 +60,40 @@ function getMiParticipacion(evento_id, usuario_id, callback) {
         .catch((err) => callback(err));
 }
 
+function ocultarParaUsuario(evento_id, usuario_id, callback) {
+    console.log("Intentando ocultar - evento_id:", evento_id, "usuario_id:", usuario_id);
+
+    pool.query(
+        "UPDATE clientes SET oculto = 1 WHERE evento_id = $1 AND usuario_id = $2",
+        [evento_id, usuario_id]
+    )
+        .then((result) => {
+            console.log("Filas afectadas:", result.rowCount);
+            callback(null);
+        })
+        .catch((err) => callback(err));
+}
+
+function actualizarComprobante(id, rutaArchivo, callback) {
+    console.log("Guardando comprobante:", id, rutaArchivo);
+
+    pool.query("UPDATE clientes SET comprobante = $1 WHERE id = $2", [rutaArchivo, id])
+        .then((result) => {
+            console.log("Filas afectadas:", result.rowCount);
+            callback(null);
+        })
+        .catch((err) => callback(err));
+}
+
+function anonimizarParticipaciones(usuario_id, callback) {
+    pool.query(
+        "UPDATE clientes SET nombre = 'Usuario eliminado', usuario_id = NULL WHERE usuario_id = $1",
+        [usuario_id]
+    )
+        .then(() => callback(null))
+        .catch((err) => callback(err));
+}
+
 module.exports = {
     getClientes,
     addCliente,
@@ -67,6 +101,8 @@ module.exports = {
     updatePago,
     updateDeuda,
     getByEvento,
-    getMiParticipacion
-
+    getMiParticipacion,
+    ocultarParaUsuario,
+    actualizarComprobante,
+    anonimizarParticipaciones
 };

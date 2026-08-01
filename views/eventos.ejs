@@ -11,6 +11,13 @@
 
 <a href="/amistades">👥 Amistades</a>
 
+<a href="/notificaciones">🔔 Notificaciones <% if (noLeidas > 0) { %>(<%= noLeidas %>)<% } %></a>
+
+<a href="/historial">📜 Historial</a>
+
+<a href="/eliminar-cuenta">⚠️ Eliminar mi cuenta</a>
+
+
 <!-- crear evento -->
 <form action="/eventos" method="POST">
     <input name="nombre" placeholder="Nombre del evento">

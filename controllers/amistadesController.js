@@ -68,8 +68,20 @@ function responderSolicitud(req, res) {
     });
 }
 
+function eliminarAmigo(req, res) {
+    const usuario_id = req.session.usuario.id;
+    const { amigo_id } = req.body;
+
+    Amistades.eliminarAmistad(usuario_id, amigo_id, (err) => {
+        if (err) return res.status(500).send("Error");
+        res.redirect("/amistades");
+    });
+}
+
 module.exports = {
     panelAmistad,
     enviarSolicitud,
+     eliminarAmigo,
     responderSolicitud
+   
 };

@@ -51,7 +51,13 @@
 <% } %>
 <ul>
     <% amigos.forEach(a => { %>
-        <li><%= a.nombre %> (<%= a.email %>)</li>
+       <li>
+    <%= a.nombre %> (<%= a.email %>)
+    <form action="/amistades/eliminar" method="POST" style="display:inline">
+        <input type="hidden" name="amigo_id" value="<%= a.id %>">
+        <button>❌ Eliminar amigo</button>
+    </form>
+</li>
     <% }) %>
 </ul>
 

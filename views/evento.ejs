@@ -18,6 +18,11 @@
     <ul>
         <% clientes.forEach(c => { %>
             <li>
+
+                <% if (c.comprobante) { %>
+                <br>📎 <a href="<%= c.comprobante %>" target="_blank">Ver comprobante</a>
+                <% } %>
+
                 <%= c.nombre %> - $<%= c.deuda %>
                 — <strong><%= (c.pago == 1) ? "✅ Pagó" : "❌ No pagó" %></strong>
 
@@ -37,11 +42,27 @@
 
     <hr>
 
-    <h3>➕ Agregar persona al evento</h3>
-    <form action="/eventos/<%= evento.id %>/clientes" method="POST">
-        <input name="nombre">
-        <button>Agregar</button>
-    </form>
+   <h3>➕ Agregar persona al evento</h3>
+
+<form action="/eventos/<%= evento.id %>/clientes" method="POST">
+
+    <label>Elegir un amigo:</label>
+    <select name="amigo_id">
+        <option value="">-- Ninguno, voy a escribir un nombre --</option>
+        <% amigos.forEach(a => { %>
+            <option value="<%= a.id %>"><%= a.nombre %> (<%= a.email %>)</option>
+        <% }) %>
+    </select>
+
+    <br><br>
+
+    <label>O escribí un nombre suelto:</label>
+    <input name="nombre" placeholder="Nombre (si no elegiste un amigo)">
+
+    <br><br>
+
+    <button>Agregar</button>
+</form>
 
     <hr>
 
@@ -58,6 +79,18 @@
     <% if (miParticipacion) { %>
         <p>Debés: $<%= miParticipacion.deuda %></p>
         <p>Estado: <strong><%= (miParticipacion.pago == 1) ? "✅ Pagó" : "⏳ Pendiente" %></strong></p>
+
+        <% if (miParticipacion.comprobante) { %>
+            <p>📎 Ya subiste un comprobante:</p>
+            <a href="<%= miParticipacion.comprobante %>" target="_blank">Ver comprobante actual</a>
+            <p>Podés subir uno nuevo si querés reemplazarlo:</p>
+        <% } %>
+
+        <form action="/eventos/<%= evento.id %>/clientes/comprobante" method="POST" enctype="multipart/form-data">
+            <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
+            <button>📎 Subir comprobante</button>
+        </form>
+
     <% } else { %>
         <p>Todavía no tenés un monto asignado en este evento.</p>
     <% } %>

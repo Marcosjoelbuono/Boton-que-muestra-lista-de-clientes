@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Notificaciones</title></head>
+<body>
+
+<a href="/eventos">⬅ Volver a eventos</a>
+
+<h1>🔔 Notificaciones</h1>
+
+<% if (notificaciones.length === 0) { %>
+    <p>No tenés notificaciones.</p>
+<% } %>
+
+<ul>
+    <% notificaciones.forEach(n => { %>
+        <li>
+            <%= n.mensaje %>
+            <% if (n.evento_id) { %>
+                — <a href="/eventos/<%= n.evento_id %>">Ver evento</a>
+            <% } %>
+        </li>
+    <% }) %>
+</ul>
+
+</body>
+</html>

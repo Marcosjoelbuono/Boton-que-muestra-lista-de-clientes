@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva contraseña</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Cuentas Claras</h1>
+    <h2>Elegí tu nueva contraseña</h2>
+
+    <% if (mensaje) { %>
+        <p style="color:red"><%= mensaje %></p>
+    <% } %>
+
+    <form action="/resetear/<%= token %>" method="POST">
+        <input type="password" name="password" placeholder="Nueva contraseña" required>
+        <br><br>
+        <input type="password" name="password2" placeholder="Repetí la contraseña" required>
+        <br><br>
+        <button type="submit">Cambiar contraseña</button>
+    </form>
+</body>
+</html>

@@ -14,4 +14,6 @@ router.get("/eventos/:id", eventosController.getEvento);
 
 router.post("/eventos/:id/delete", eventosController.deleteEvento);
 
+router.get("/historial", eventosController.verHistorial);
+
 module.exports = router;

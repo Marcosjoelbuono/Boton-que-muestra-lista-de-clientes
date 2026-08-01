@@ -37,6 +37,16 @@ app.use(usuariosRoutes);
 const amistadesRoutes = require("./routes/amistades");
 app.use(amistadesRoutes);
 
+const notificacionesRoutes = require("./routes/notificaciones");
+app.use(notificacionesRoutes);
+
+const { borrarEventosViejos } = require("./utils/limpieza");
+// Corre una vez al arrancar el servidor...
+borrarEventosViejos();
+// ...y después cada 24 horas mientras el servidor esté prendido
+setInterval(borrarEventosViejos, 24 * 60 * 60 * 1000);
+
+
 // Página principal (opcional)
 app.get("/", (req, res) => {
     res.redirect("/login");
@@ -44,6 +54,7 @@ app.get("/", (req, res) => {
 
 // Puerto
 const PORT = 3000;
+
 
 app.listen(PORT, () => {
     console.log(`Servidor iniciado en http://localhost:${PORT}`);

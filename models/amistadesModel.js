@@ -65,11 +65,33 @@ function getAmigos(usuario_id, callback) {
         .catch((err) => callback(err));
 }
 
+function eliminarAmistad(usuario_id, amigo_id, callback) {
+    pool.query(
+        `DELETE FROM amistades
+         WHERE (usuario_id = $1 AND amigo_id = $2)
+            OR (usuario_id = $2 AND amigo_id = $1)`,
+        [usuario_id, amigo_id]
+    )
+        .then(() => callback(null))
+        .catch((err) => callback(err));
+}
+
+function eliminarTodasDeUsuario(usuario_id, callback) {
+    pool.query(
+        "DELETE FROM amistades WHERE usuario_id = $1 OR amigo_id = $1",
+        [usuario_id]
+    )
+        .then(() => callback(null))
+        .catch((err) => callback(err));
+}
+
 module.exports = {
     buscarUsuarioPorEmail,
     buscarRelacion,
     crearSolicitud,
     getSolicitudesPendientes,
     responderSolicitud,
-    getAmigos
+    getAmigos,
+    eliminarAmistad,
+    eliminarTodasDeUsuario
 };
