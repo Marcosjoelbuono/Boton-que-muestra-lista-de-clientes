@@ -1,65 +1,276 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
+
 <head>
+    <meta charset="UTF-8">
     <title>Amistades</title>
+    <link rel="stylesheet" href="/css/amistades.css">
 </head>
+
+
 <body>
 
-<a href="/eventos">⬅ Volver a eventos</a>
 
-<h1>👥 Amistades</h1>
+<div class="amistades-container">
 
-<% if (mensaje) { %>
-    <p style="color:red"><%= mensaje %></p>
-<% } %>
 
-<h3>➕ Agregar amigo</h3>
-<form action="/amistades/solicitar" method="POST">
-    <input name="email" placeholder="Email del usuario" type="email" required>
-    <button>Enviar solicitud</button>
-</form>
+    <header class="amistades-header">
 
-<hr>
 
-<h3>📩 Solicitudes pendientes</h3>
-<% if (solicitudes.length === 0) { %>
-    <p>No tenés solicitudes pendientes.</p>
-<% } %>
-<ul>
-    <% solicitudes.forEach(s => { %>
-        <li>
-            <%= s.nombre %> (<%= s.email %>)
-            <form action="/amistades/responder" method="POST" style="display:inline">
-                <input type="hidden" name="id" value="<%= s.id %>">
-                <input type="hidden" name="accion" value="aceptar">
-                <button>✅ Aceptar</button>
-            </form>
-            <form action="/amistades/responder" method="POST" style="display:inline">
-                <input type="hidden" name="id" value="<%= s.id %>">
-                <input type="hidden" name="accion" value="rechazar">
-                <button>❌ Rechazar</button>
-            </form>
-        </li>
-    <% }) %>
-</ul>
+        <h1>
+            👥 Amistades
+        </h1>
 
-<hr>
 
-<h3>✅ Mis amigos</h3>
-<% if (amigos.length === 0) { %>
-    <p>Todavía no tenés amigos agregados.</p>
-<% } %>
-<ul>
-    <% amigos.forEach(a => { %>
-       <li>
-    <%= a.nombre %> (<%= a.email %>)
-    <form action="/amistades/eliminar" method="POST" style="display:inline">
-        <input type="hidden" name="amigo_id" value="<%= a.id %>">
-        <button>❌ Eliminar amigo</button>
-    </form>
-</li>
-    <% }) %>
-</ul>
+        <a href="/eventos">
+            ⬅ Volver a eventos
+        </a>
+
+
+    </header>
+
+
+
+    <% if (mensaje) { %>
+
+        <p class="mensaje">
+            <%= mensaje %>
+        </p>
+
+    <% } %>
+
+
+
+
+    <section class="card">
+
+
+        <h3>
+            ➕ Agregar amigo
+        </h3>
+
+
+
+        <form action="/amistades/solicitar" method="POST">
+
+
+            <input 
+                name="email" 
+                placeholder="Email del usuario" 
+                type="email" 
+                required>
+
+
+            <button>
+                Enviar solicitud
+            </button>
+
+
+        </form>
+
+
+    </section>
+
+
+
+
+
+    <section class="card">
+
+
+        <h3>
+            📩 Solicitudes pendientes
+        </h3>
+
+
+
+        <% if (solicitudes.length === 0) { %>
+
+
+            <p>
+                No tenés solicitudes pendientes.
+            </p>
+
+
+        <% } %>
+
+
+
+
+        <ul class="lista">
+
+
+            <% solicitudes.forEach(s => { %>
+
+
+                <li>
+
+
+                    <div class="usuario">
+
+                        <strong>
+                            <%= s.nombre %>
+                        </strong>
+
+                        <span>
+                            <%= s.email %>
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="acciones">
+
+
+                        <form action="/amistades/responder" method="POST">
+
+
+                            <input 
+                                type="hidden" 
+                                name="id" 
+                                value="<%= s.id %>">
+
+
+                            <input 
+                                type="hidden" 
+                                name="accion" 
+                                value="aceptar">
+
+
+                            <button>
+                                ✅ Aceptar
+                            </button>
+
+
+                        </form>
+
+
+
+
+
+                        <form action="/amistades/responder" method="POST">
+
+
+                            <input 
+                                type="hidden" 
+                                name="id" 
+                                value="<%= s.id %>">
+
+
+                            <input 
+                                type="hidden" 
+                                name="accion" 
+                                value="rechazar">
+
+
+                            <button>
+                                ❌ Rechazar
+                            </button>
+
+
+                        </form>
+
+
+                    </div>
+
+
+                </li>
+
+
+
+            <% }) %>
+
+
+        </ul>
+
+
+    </section>
+
+
+
+
+
+    <section class="card">
+
+
+        <h3>
+            ✅ Mis amigos
+        </h3>
+
+
+
+
+        <% if (amigos.length === 0) { %>
+
+
+            <p>
+                Todavía no tenés amigos agregados.
+            </p>
+
+
+        <% } %>
+
+
+
+
+        <ul class="lista">
+
+
+            <% amigos.forEach(a => { %>
+
+
+                <li>
+
+
+                    <div class="usuario">
+
+                        <strong>
+                            <%= a.nombre %>
+                        </strong>
+
+                        <span>
+                            <%= a.email %>
+                        </span>
+
+                    </div>
+
+
+
+
+                    <form action="/amistades/eliminar" method="POST">
+
+
+                        <input 
+                            type="hidden" 
+                            name="amigo_id" 
+                            value="<%= a.id %>">
+
+
+                        <button>
+                            ❌ Eliminar amigo
+                        </button>
+
+
+                    </form>
+
+
+                </li>
+
+
+            <% }) %>
+
+
+        </ul>
+
+
+    </section>
+
+
+
+</div>
+
 
 </body>
+
 </html>

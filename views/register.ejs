@@ -4,51 +4,59 @@
 <head>
     <meta charset="UTF-8">
     <title>Registro</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/register.css">
 </head>
 
 <body>
 
-    <h1>Cuentas Claras</h1>
+    <div class="register-container">
 
-    <h2>Crear cuenta</h2>
+        <h1>Cuentas Claras</h1>
 
-    <form action="/register" method="POST">
+        <h2>Crear cuenta</h2>
 
-        <input
-            name="nombre"
-            placeholder="Nombre"
-            required>
 
-        <br><br>
+        <form action="/register" method="POST">
 
-        <input
-            type="email"
-            name="email"
-            placeholder="Correo electrónico"
-            required>
+            <input
+                name="nombre"
+                placeholder="Nombre"
+                required>
 
-        <br><br>
 
-        <input
-            type="password"
-            name="password"
-            placeholder="Contraseña"
-            required>
+            <input
+                type="email"
+                name="email"
+                placeholder="Correo electrónico"
+                required>
 
-        <br><br>
 
-        <button type="submit">
-            Registrarse
-        </button>
+            <input
+                type="password"
+                name="password"
+                placeholder="Contraseña"
+                required>
 
-    </form>
 
-    <br>
+            <button type="submit">
+                Registrarse
+            </button>
 
-    <a href="/login">
-        Ya tengo cuenta
-    </a>
+        </form>
+
+
+        <div class="links">
+
+            <a href="/login">
+                Ya tengo cuenta
+            </a>
+
+        </div>
+
+
+    </div>
+
 
 </body>
+
 </html>

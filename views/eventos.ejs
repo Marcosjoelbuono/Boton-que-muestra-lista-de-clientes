@@ -1,45 +1,124 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
+
 <head>
+    <meta charset="UTF-8">
     <title>Eventos</title>
+    <link rel="stylesheet" href="/css/eventos.css">
 </head>
+
 <body>
 
-<h1>📁 Mis Eventos</h1>
-
-<a href="/logout"> Cerrar sesión</a>
-
-<a href="/amistades">👥 Amistades</a>
-
-<a href="/notificaciones">🔔 Notificaciones <% if (noLeidas > 0) { %>(<%= noLeidas %>)<% } %></a>
-
-<a href="/historial">📜 Historial</a>
-
-<a href="/eliminar-cuenta">⚠️ Eliminar mi cuenta</a>
+    <div class="eventos-container">
 
 
-<!-- crear evento -->
-<form action="/eventos" method="POST">
-    <input name="nombre" placeholder="Nombre del evento">
-    <button>Crear</button>
-</form>
+        <header class="top-bar">
 
-<hr>
+            <div>
+                <h1>📁 Mis Eventos</h1>
+            </div>
 
-<!-- lista eventos -->
-<ul>
-    <% eventos.forEach(e => { %>
-        <li>
-            <a href="/eventos/<%= e.id %>">
-                <%= e.nombre %>
-            </a>
 
-            <form action="/eventos/<%= e.id %>/delete" method="POST" style="display:inline">
-                <button>🗑 Eliminar evento</button>
+            <nav class="menu">
+
+                <a href="/amistades">
+                    👥 Amistades
+                </a>
+
+                <a href="/notificaciones">
+                    🔔 Notificaciones 
+                    <% if (noLeidas > 0) { %>
+                        (<%= noLeidas %>)
+                    <% } %>
+                </a>
+
+                <a href="/historial">
+                    📜 Historial
+                </a>
+
+                <a href="/eliminar-cuenta">
+                    ⚠️ Eliminar mi cuenta
+                </a>
+
+                <a href="/logout">
+                    Cerrar sesión
+                </a>
+
+            </nav>
+
+
+        </header>
+
+
+
+        <section class="crear-evento">
+
+
+            <h2>Crear nuevo evento</h2>
+
+
+            <form action="/eventos" method="POST">
+
+                <input 
+                    name="nombre" 
+                    placeholder="Nombre del evento">
+
+
+                <button type="submit">
+                    Crear
+                </button>
+
+
             </form>
-        </li>
-    <% }) %>
-</ul>
+
+
+        </section>
+
+
+
+        <section class="lista-eventos">
+
+
+            <h2>Mis eventos</h2>
+
+
+            <ul>
+
+                <% eventos.forEach(e => { %>
+
+                    <li>
+
+
+                        <a href="/eventos/<%= e.id %>">
+                            <%= e.nombre %>
+                        </a>
+
+
+
+                        <form action="/eventos/<%= e.id %>/delete" method="POST">
+
+                            <button type="submit">
+                                🗑 Eliminar evento
+                            </button>
+
+                        </form>
+
+
+                    </li>
+
+
+                <% }) %>
+
+
+            </ul>
+
+
+        </section>
+
+
+    </div>
+
 
 </body>
+
 </html>
