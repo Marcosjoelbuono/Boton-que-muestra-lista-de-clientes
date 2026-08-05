@@ -1,11 +1,18 @@
-const { Resend } = require("resend");
-const resend = new Resend(process.env.RESEND_API_KEY);
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_APP_PASSWORD
+    }
+});
 
 function enviarVerificacion(destinatario, token) {
     const link = `${process.env.APP_URL}/verificar/${token}`;
 
-    return resend.emails.send({
-        from: "CuentasClaras <onboarding@resend.dev>",
+    return transporter.sendMail({
+        from: `CuentasClaras <${process.env.GMAIL_USER}>`,
         to: destinatario,
         subject: "Confirmá tu cuenta en CuentasClaras",
         html: `
@@ -19,8 +26,8 @@ function enviarVerificacion(destinatario, token) {
 function enviarResetPassword(destinatario, token) {
     const link = `${process.env.APP_URL}/resetear/${token}`;
 
-    return resend.emails.send({
-        from: "CuentasClaras <onboarding@resend.dev>",
+    return transporter.sendMail({
+        from: `CuentasClaras <${process.env.GMAIL_USER}>`,
         to: destinatario,
         subject: "Restablecer tu contraseña - CuentasClaras",
         html: `
