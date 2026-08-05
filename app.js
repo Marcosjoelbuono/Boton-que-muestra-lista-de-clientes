@@ -5,7 +5,6 @@ require("./database/db");
 const session = require("express-session");
 const express = require("express");
 const path = require("path");
-
 const app = express();
 
 // Middlewares
@@ -53,7 +52,7 @@ app.get("/", (req, res) => {
 });
 
 // Puerto
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 
 app.listen(PORT, () => {

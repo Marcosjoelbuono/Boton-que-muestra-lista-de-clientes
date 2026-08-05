@@ -2,7 +2,7 @@ const { Resend } = require("resend");
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 function enviarVerificacion(destinatario, token) {
-    const link = `http://localhost:3000/verificar/${token}`;
+    const link = `${process.env.APP_URL}/verificar/${token}`;
 
     return resend.emails.send({
         from: "CuentasClaras <onboarding@resend.dev>",
@@ -17,7 +17,7 @@ function enviarVerificacion(destinatario, token) {
 }
 
 function enviarResetPassword(destinatario, token) {
-    const link = `http://localhost:3000/resetear/${token}`;
+    const link = `${process.env.APP_URL}/resetear/${token}`;
 
     return resend.emails.send({
         from: "CuentasClaras <onboarding@resend.dev>",
