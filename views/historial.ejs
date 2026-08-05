@@ -1,93 +1,31 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <title>Historial de eventos</title>
-    <link rel="stylesheet" href="/css/historial.css">
+    <link rel="stylesheet" href="/css/app.css">
 </head>
-
-
 <body>
 
+<%- include('partials/navbar', { active: 'historial' }) %>
 
-<div class="historial-container">
+<div class="contenido">
 
+    <a href="/eventos" class="volver">⬅ Volver a mis eventos</a>
 
+    <h1 style="font-family:'Anton',sans-serif;color:var(--verde);margin-bottom:10px;">Historial de eventos</h1>
+    <p class="vacio" style="margin-bottom:20px;">Los eventos se eliminan automáticamente 50 días después de creados.</p>
 
-    <header class="historial-header">
-
-
-        <h1>
-            📜 Historial de eventos
-        </h1>
-
-
-        <a href="/eventos">
-            ⬅ Volver a eventos
-        </a>
-
-
-    </header>
-
-
-
-
-
-    <p class="info">
-
-        Los eventos se eliminan automáticamente 50 días después de creados.
-
-    </p>
-
-
-
-
-
-    <section class="card">
-
-
-
-        <ul class="historial-lista">
-
-
-            <% eventos.forEach(e => { %>
-
-
-                <li>
-
-
-                    <a href="/eventos/<%= e.id %>">
-                        <%= e.nombre %>
-                    </a>
-
-
-                    <span>
-                        Creado el 
-                        <%= new Date(e.creado_en).toLocaleDateString('es-AR') %>
-                    </span>
-
-
-                </li>
-
-
-
-            <% }) %>
-
-
-        </ul>
-
-
-
-    </section>
-
-
-
+    <div class="card-list">
+        <% eventos.forEach(e => { %>
+            <div class="card-item" style="flex-direction:column;align-items:flex-start;">
+                <strong style="color:var(--verde);">📌 <%= e.nombre %></strong>
+                <span style="color:#888;font-size:.9rem;">Creado el <%= new Date(e.creado_en).toLocaleDateString('es-AR') %></span>
+            </div>
+        <% }) %>
+    </div>
 
 </div>
 
-
-
 </body>
-
 </html>

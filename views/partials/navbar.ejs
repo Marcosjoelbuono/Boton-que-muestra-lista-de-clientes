@@ -1,0 +1,13 @@
+<header class="topbar">
+    <h1>MIS EVENTOS</h1>
+    <div class="brand">CUENTAS CLARA<span class="coin">$</span></div>
+</header>
+
+<nav class="nav-pills">
+    <a href="/eventos" class="<%= active === 'eventos' ? 'active' : '' %>">Mis eventos</a>
+    <a href="/amistades" class="<%= active === 'amistades' ? 'active' : '' %>">Amistades</a>
+    <a href="/notificaciones" class="<%= active === 'notificaciones' ? 'active' : '' %>">Notificaciones</a>
+    <a href="/historial" class="<%= active === 'historial' ? 'active' : '' %>">Historial</a>
+    <a href="/eliminar-cuenta" class="danger-link <%= active === 'eliminar-cuenta' ? 'active' : '' %>">Eliminar mi cuenta</a>
+    <a href="/logout"> Cerrar sesión</a>
+</nav>

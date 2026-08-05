@@ -1,314 +1,120 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <title><%= evento.nombre %></title>
-    <link rel="stylesheet" href="/css/evento.css">
+    <link rel="stylesheet" href="/css/app.css">
 </head>
-
-
 <body>
 
+<%- include('partials/navbar', { active: 'eventos' }) %>
 
-<div class="evento-container">
+<div class="contenido">
 
+    <a href="/eventos" class="volver">⬅ Volver</a>
 
-    <header class="evento-header">
-
-        <h1>
-            📌 <%= evento.nombre %>
-        </h1>
-
-
-        <a href="/eventos" class="volver">
-            ⬅ Volver
-        </a>
-
-    </header>
-
-
+    <h1 style="font-family:'Anton',sans-serif;color:var(--verde);margin-bottom:20px;">
+        <%= evento.nombre %>
+    </h1>
 
     <% if (esCreador) { %>
 
+        <h2>👥 Personas (vista de creador)</h2>
 
-        <section class="card">
+        <% if (clientes.length === 0) { %>
+            <p class="vacio">Todavía no agregaste a nadie.</p>
+        <% } %>
 
+        <div style="margin-bottom:30px;">
+            <% clientes.forEach(c => { %>
+                <div class="fila-cliente">
+                    <div class="info-izq">
+                        <span>• <%= c.nombre %></span>
+                        <span>$<%= c.deuda %></span>
+                        <% if (c.pago == 1) { %>
+                            <span class="badge badge-pagado">✅ Pagó</span>
+                        <% } else { %>
+                            <span class="badge badge-pendiente">❌ No pagó</span>
+                        <% } %>
+                        <% if (c.comprobante) { %>
+                            <a href="<%= c.comprobante %>" target="_blank">📎 Ver comprobante</a>
+                        <% } %>
+                    </div>
 
-            <h3>
-                👥 Personas (vista de creador)
-            </h3>
+                    <div class="acciones">
+                        <form action="/eventos/<%= evento.id %>/clientes/pago" method="POST">
+                            <input type="hidden" name="id" value="<%= c.id %>">
+                            <input type="hidden" name="pago" value="<%= c.pago %>">
+                            <button type="submit" class="btn btn-outline">Cambiar pago</button>
+                        </form>
 
+                        <form action="/eventos/<%= evento.id %>/clientes/delete" method="POST">
+                            <input type="hidden" name="id" value="<%= c.id %>">
+                            <button type="submit" class="btn btn-danger">🗑 Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
 
+        <h2>➕ Agregar personas al evento</h2>
 
-            <ul class="clientes-lista">
-
-
-                <% clientes.forEach(c => { %>
-
-
-                    <li class="cliente">
-
-
-                        <div class="cliente-info">
-
-
-                            <strong>
-                                <%= c.nombre %>
-                            </strong>
-
-                            <span>
-                                $<%= c.deuda %>
-                            </span>
-
-
-                            <span>
-                                <%= (c.pago == 1) ? "✅ Pagó" : "❌ No pagó" %>
-                            </span>
-
-
-                            <% if (c.comprobante) { %>
-
-                                <a href="<%= c.comprobante %>" target="_blank">
-                                    📎 Ver comprobante
-                                </a>
-
-                            <% } %>
-
-
-                        </div>
-
-
-
-                        <div class="acciones">
-
-
-                            <form action="/eventos/<%= evento.id %>/clientes/pago" method="POST">
-
-                                <input type="hidden" name="id" value="<%= c.id %>">
-
-                                <input type="hidden" name="pago" value="<%= c.pago %>">
-
-
-                                <button>
-                                    Cambiar pago
-                                </button>
-
-                            </form>
-
-
-
-
-                            <form action="/eventos/<%= evento.id %>/clientes/delete" method="POST">
-
-                                <input type="hidden" name="id" value="<%= c.id %>">
-
-
-                                <button>
-                                    🗑 Eliminar
-                                </button>
-
-                            </form>
-
-
-                        </div>
-
-
-                    </li>
-
-
+        <form action="/eventos/<%= evento.id %>/clientes" method="POST" style="margin-bottom:30px;max-width:500px;">
+            <label style="display:block;margin-bottom:6px;font-size:.9rem;">Elegir un amigo:</label>
+            <select name="amigo_id" style="width:100%;margin-bottom:15px;">
+                <option value="">-Ninguno, voy a escribir un nombre</option>
+                <% amigos.forEach(a => { %>
+                    <option value="<%= a.id %>"><%= a.nombre %> (<%= a.email %>)</option>
                 <% }) %>
+            </select>
 
+            <label style="display:block;margin-bottom:6px;font-size:.9rem;">Escribir un nombre suelto:</label>
+            <input name="nombre" placeholder="Nombre (si no elegiste un amigo)" style="width:100%;margin-bottom:15px;">
 
-            </ul>
+            <button type="submit" class="btn btn-primary">Agregar</button>
+        </form>
 
+        <h2>$ Dividir gastos</h2>
 
-        </section>
-
-
-
-
-        <section class="card">
-
-
-            <h3>
-                ➕ Agregar persona al evento
-            </h3>
-
-
-
-            <form action="/eventos/<%= evento.id %>/clientes" method="POST">
-
-
-                <label>
-                    Elegir un amigo:
-                </label>
-
-
-                <select name="amigo_id">
-
-                    <option value="">
-                        -- Ninguno, voy a escribir un nombre --
-                    </option>
-
-
-                    <% amigos.forEach(a => { %>
-
-                        <option value="<%= a.id %>">
-                            <%= a.nombre %> (<%= a.email %>)
-                        </option>
-
-
-                    <% }) %>
-
-
-                </select>
-
-
-
-                <input 
-                    name="nombre" 
-                    placeholder="Nombre (si no elegiste un amigo)">
-
-
-
-                <button>
-                    Agregar
-                </button>
-
-
-            </form>
-
-
-        </section>
-
-
-
-
-        <section class="card">
-
-
-            <h3>
-                💰 Dividir gastos
-            </h3>
-
-
-
-            <form action="/eventos/<%= evento.id %>/clientes/dividir" method="POST">
-
-
-                <input 
-                    name="monto"
-                    placeholder="Monto total">
-
-
-                <button>
-                    Dividir
-                </button>
-
-
-            </form>
-
-
-        </section>
-
-
+        <form action="/eventos/<%= evento.id %>/clientes/dividir" method="POST" class="form-inline">
+            <input name="monto" placeholder="Monto a dividir">
+            <button type="submit" class="btn btn-outline">Dividir</button>
+        </form>
 
     <% } else { %>
 
+        <h2>Tu parte en este evento</h2>
 
+        <% if (miParticipacion) { %>
+            <div class="fila-cliente">
+                <div class="info-izq">
+                    <span>Debés: $<%= miParticipacion.deuda %></span>
+                    <% if (miParticipacion.pago == 1) { %>
+                        <span class="badge badge-pagado">✅ Pagó</span>
+                    <% } else { %>
+                        <span class="badge badge-pendiente">⏳ Pendiente</span>
+                    <% } %>
+                </div>
+            </div>
 
-        <section class="card">
-
-
-            <h3>
-                Tu parte en este evento
-            </h3>
-
-
-
-            <% if (miParticipacion) { %>
-
-
-                <p>
-                    Debés: $<%= miParticipacion.deuda %>
+            <% if (miParticipacion.comprobante) { %>
+                <p style="margin-top:15px;">📎 Ya subiste un comprobante:
+                    <a href="<%= miParticipacion.comprobante %>" target="_blank">Ver comprobante actual</a>
                 </p>
-
-
-                <p>
-                    Estado:
-                    <strong>
-                        <%= (miParticipacion.pago == 1) ? "✅ Pagó" : "⏳ Pendiente" %>
-                    </strong>
-                </p>
-
-
-
-                <% if (miParticipacion.comprobante) { %>
-
-
-                    <p>
-                        📎 Ya subiste un comprobante:
-                    </p>
-
-
-                    <a href="<%= miParticipacion.comprobante %>" target="_blank">
-                        Ver comprobante actual
-                    </a>
-
-
-                    <p>
-                        Podés subir uno nuevo si querés reemplazarlo:
-                    </p>
-
-
-                <% } %>
-
-
-
-
-                <form action="/eventos/<%= evento.id %>/clientes/comprobante" method="POST" enctype="multipart/form-data">
-
-
-                    <input 
-                        type="file" 
-                        name="comprobante" 
-                        accept=".jpg,.jpeg,.png,.pdf" 
-                        required>
-
-
-                    <button>
-                        📎 Subir comprobante
-                    </button>
-
-
-                </form>
-
-
-
-
-            <% } else { %>
-
-
-                <p>
-                    Todavía no tenés un monto asignado en este evento.
-                </p>
-
-
             <% } %>
 
+            <form action="/eventos/<%= evento.id %>/clientes/comprobante" method="POST" enctype="multipart/form-data" style="margin-top:15px;">
+                <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
+                <button type="submit" class="btn btn-primary">📎 Subir comprobante</button>
+            </form>
 
-        </section>
-
-
+        <% } else { %>
+            <p class="vacio">Todavía no tenés un monto asignado en este evento.</p>
+        <% } %>
 
     <% } %>
 
-
-
 </div>
 
-
 </body>
-
 </html>

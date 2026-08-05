@@ -1,98 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <title>Notificaciones</title>
-    <link rel="stylesheet" href="/css/notificaciones.css">
+    <link rel="stylesheet" href="/css/app.css">
 </head>
-
-
 <body>
 
+<%- include('partials/navbar', { active: 'notificaciones' }) %>
 
-<div class="notificaciones-container">
+<div class="contenido">
 
+    <a href="/eventos" class="volver">⬅ Volver a mis eventos</a>
 
+    <h1 style="font-family:'Anton',sans-serif;color:var(--verde);margin-bottom:20px;">Notificaciones</h1>
 
-    <header class="notificaciones-header">
+    <% if (notificaciones.length === 0) { %>
+        <p class="vacio">Aún no tenés notificaciones.</p>
+    <% } %>
 
-
-        <h1>
-            🔔 Notificaciones
-        </h1>
-
-
-        <a href="/eventos">
-            ⬅ Volver a eventos
-        </a>
-
-
-    </header>
-
-
-
-
-
-    <section class="card">
-
-
-        <% if (notificaciones.length === 0) { %>
-
-
-            <p class="vacio">
-                No tenés notificaciones.
-            </p>
-
-
-        <% } %>
-
-
-
-
-
-        <ul class="notificaciones-lista">
-
-
-            <% notificaciones.forEach(n => { %>
-
-
-                <li>
-
-
-                    <p>
-                        <%= n.mensaje %>
-                    </p>
-
-
-
-                    <% if (n.evento_id) { %>
-
-                        <a href="/eventos/<%= n.evento_id %>">
-                            Ver evento
-                        </a>
-
-                    <% } %>
-
-
-                </li>
-
-
-
-            <% }) %>
-
-
-        </ul>
-
-
-    </section>
-
-
+    <div class="card-list">
+        <% notificaciones.forEach(n => { %>
+            <div class="card-item">
+                <span><%= n.mensaje %></span>
+                <% if (n.evento_id) { %>
+                    <a href="/eventos/<%= n.evento_id %>">Ver evento</a>
+                <% } %>
+            </div>
+        <% }) %>
+    </div>
 
 </div>
 
-
-
 </body>
-
 </html>

@@ -1,81 +1,31 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <title>Nueva contraseña</title>
-    <link rel="stylesheet" href="/css/resetear.css">
+    <link rel="stylesheet" href="/css/app.css">
 </head>
-
-
 <body>
 
+<div class="auth-wrapper">
+    <div class="auth-card">
 
-<div class="reset-container">
+        <div class="logo-grande">CUENTAS CLARA<span class="coin">$</span></div>
 
+        <h2>Elegí tu nueva contraseña</h2>
 
+        <% if (mensaje) { %>
+            <p class="mensaje-error"><%= mensaje %></p>
+        <% } %>
 
-    <h1>
-        Cuentas Claras
-    </h1>
+        <form action="/resetear/<%= token %>" method="POST">
+            <input type="password" name="password" placeholder="Nueva contraseña" required>
+            <input type="password" name="password2" placeholder="Repetí la contraseña" required>
+            <button type="submit" class="btn btn-primary">Cambiar contraseña</button>
+        </form>
 
-
-    <h2>
-        Elegí tu nueva contraseña
-    </h2>
-
-
-
-
-
-    <% if (mensaje) { %>
-
-
-        <p class="mensaje">
-            <%= mensaje %>
-        </p>
-
-
-    <% } %>
-
-
-
-
-
-    <form action="/resetear/<%= token %>" method="POST">
-
-
-        <input
-            type="password"
-            name="password"
-            placeholder="Nueva contraseña"
-            required>
-
-
-
-
-        <input
-            type="password"
-            name="password2"
-            placeholder="Repetí la contraseña"
-            required>
-
-
-
-
-        <button type="submit">
-            Cambiar contraseña
-        </button>
-
-
-    </form>
-
-
-
+    </div>
 </div>
 
-
-
 </body>
-
 </html>

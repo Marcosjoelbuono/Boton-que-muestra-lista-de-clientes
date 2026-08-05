@@ -3,79 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <title>Iniciar sesión</title>
-    <link rel="stylesheet" href="/css/stylos.css">
+    <link rel="stylesheet" href="/css/app.css">
 </head>
-
 <body>
 
-    <div class="login-container">
+<div class="auth-wrapper">
+    <div class="auth-card">
 
-        <h1>Cuentas Claras</h1>
+        <div class="logo-grande">CUENTAS CLARA<span class="coin">$</span></div>
+
         <h2>Iniciar sesión</h2>
 
         <% if (mensaje) { %>
-            <p class="mensaje"><%= mensaje %></p>
+            <p class="mensaje-info"><%= mensaje %></p>
         <% } %>
 
-
         <form action="/login" method="POST">
-
-            <input
-                type="email"
-                name="email"
-                placeholder="Correo electrónico"
-                required>
-
-            <input
-                type="password"
-                name="password"
-                placeholder="Contraseña"
-                required>
-
-            <button type="submit">
-                Ingresar
-            </button>
-
+            <input type="email" name="email" placeholder="Correo electrónico" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit" class="btn btn-primary">Ingresar</button>
         </form>
 
-
-        <div class="links">
-
-            <a href="/register">
-                Crear una cuenta
-            </a>
-
-            <a href="/olvide-password">
-                ¿Olvidaste tu contraseña?
-            </a>
-
+        <div class="auth-links">
+            <a href="/register">Crear una cuenta</a>
+            <a href="/olvide-password">¿Olvidaste tu contraseña?</a>
         </div>
 
-
-        <div class="verificacion">
-
-            <p>
-                ¿No te llegó el email de verificación?
-            </p>
-
+        <div class="reenvio-box">
+            <p>¿No te llegó el email de verificación?</p>
             <form action="/reenviar-verificacion" method="POST">
-
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Tu email"
-                    required>
-
-                <button type="submit">
-                    Reenviar verificación
-                </button>
-
+                <input type="email" name="email" placeholder="Tu gmail" required>
+                <button type="submit" class="btn btn-primary">Reenviar verificación</button>
             </form>
-
         </div>
-
 
     </div>
+</div>
 
 </body>
 </html>

@@ -1,62 +1,32 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <title>Registro</title>
-    <link rel="stylesheet" href="/css/register.css">
+    <link rel="stylesheet" href="/css/app.css">
 </head>
-
 <body>
 
-    <div class="register-container">
+<div class="auth-wrapper">
+    <div class="auth-card">
 
-        <h1>Cuentas Claras</h1>
+        <div class="logo-grande">CUENTAS CLARA<span class="coin">$</span></div>
 
         <h2>Crear cuenta</h2>
 
-
         <form action="/register" method="POST">
-
-            <input
-                name="nombre"
-                placeholder="Nombre"
-                required>
-
-
-            <input
-                type="email"
-                name="email"
-                placeholder="Correo electrónico"
-                required>
-
-
-            <input
-                type="password"
-                name="password"
-                placeholder="Contraseña"
-                required>
-
-
-            <button type="submit">
-                Registrarse
-            </button>
-
+            <input name="nombre" placeholder="Nombre" required>
+            <input type="email" name="email" placeholder="Correo electrónico" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit" class="btn btn-primary">Registrarse</button>
         </form>
 
-
-        <div class="links">
-
-            <a href="/login">
-                Ya tengo cuenta
-            </a>
-
+        <div class="auth-links">
+            <a href="/login">Ya tengo cuenta</a>
         </div>
 
-
     </div>
-
+</div>
 
 </body>
-
 </html>

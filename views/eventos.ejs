@@ -1,124 +1,43 @@
-<!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <title>Eventos</title>
-    <link rel="stylesheet" href="/css/eventos.css">
+    <title>Mis Eventos</title>
+    <link rel="stylesheet" href="/css/app.css">
 </head>
-
 <body>
 
-    <div class="eventos-container">
+<%- include('partials/navbar', { active: 'eventos' }) %>
 
+<div class="contenido">
 
-        <header class="top-bar">
+    <h2>Crea un evento</h2>
 
-            <div>
-                <h1>📁 Mis Eventos</h1>
-            </div>
+    <form action="/eventos" method="POST" class="form-inline">
+        <input name="nombre" placeholder="Nombre del evento" required>
+        <button type="submit" class="btn btn-primary">Crear</button>
+    </form>
 
+    <% if (eventos.length === 0) { %>
+        <p class="vacio">Todavía no tenés eventos. ¡Creá el primero arriba!</p>
+    <% } %>
 
-            <nav class="menu">
+    <div class="card-list">
+        <% eventos.forEach(e => { %>
+            <div class="card-item">
+                <a href="/eventos/<%= e.id %>">📌 <%= e.nombre %></a>
 
-                <a href="/amistades">
-                    👥 Amistades
-                </a>
-
-                <a href="/notificaciones">
-                    🔔 Notificaciones 
-                    <% if (noLeidas > 0) { %>
-                        (<%= noLeidas %>)
+                <form action="/eventos/<%= e.id %>/delete" method="POST">
+                    <% if (e.es_creador) { %>
+                        <button type="submit" class="btn btn-danger">🗑 Eliminar evento</button>
+                    <% } else { %>
+                        <button type="submit" class="btn btn-outline">👋 Salir del evento</button>
                     <% } %>
-                </a>
-
-                <a href="/historial">
-                    📜 Historial
-                </a>
-
-                <a href="/eliminar-cuenta">
-                    ⚠️ Eliminar mi cuenta
-                </a>
-
-                <a href="/logout">
-                    Cerrar sesión
-                </a>
-
-            </nav>
-
-
-        </header>
-
-
-
-        <section class="crear-evento">
-
-
-            <h2>Crear nuevo evento</h2>
-
-
-            <form action="/eventos" method="POST">
-
-                <input 
-                    name="nombre" 
-                    placeholder="Nombre del evento">
-
-
-                <button type="submit">
-                    Crear
-                </button>
-
-
-            </form>
-
-
-        </section>
-
-
-
-        <section class="lista-eventos">
-
-
-            <h2>Mis eventos</h2>
-
-
-            <ul>
-
-                <% eventos.forEach(e => { %>
-
-                    <li>
-
-
-                        <a href="/eventos/<%= e.id %>">
-                            <%= e.nombre %>
-                        </a>
-
-
-
-                        <form action="/eventos/<%= e.id %>/delete" method="POST">
-
-                            <button type="submit">
-                                🗑 Eliminar evento
-                            </button>
-
-                        </form>
-
-
-                    </li>
-
-
-                <% }) %>
-
-
-            </ul>
-
-
-        </section>
-
-
+                </form>
+            </div>
+        <% }) %>
     </div>
 
+</div>
 
 </body>
-
 </html>
