@@ -94,6 +94,10 @@ async function crearTablas() {
         ALTER TABLE eventos ADD COLUMN IF NOT EXISTS eliminado INTEGER DEFAULT 0;
     `);
 
+  await pool.query("ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS username TEXT");
+  await pool.query("UPDATE usuarios SET username = lower(regexp_replace(nombre, '[^a-zA-Z0-9_]', '', 'g')) || id::text WHERE username IS NULL OR username = ''");
+  await pool.query("ALTER TABLE usuarios ALTER COLUMN username SET NOT NULL");
+  await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS usuarios_username_unique ON usuarios (LOWER(username))");
 }
 
 crearTablas()
