@@ -4,5 +4,4 @@ const notificacionesController = require("../controllers/notificacionesControlle
 
 router.get("/notificaciones", notificacionesController.verNotificaciones);
 
-router.get("/notificaciones/no-leidas", notificacionesController.contarNoLeidas);
 module.exports = router;

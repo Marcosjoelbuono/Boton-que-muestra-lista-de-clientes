@@ -2,7 +2,7 @@ const pool = require("../database/db");
 
 // Buscar usuario por email (para pedir amistad)
 function buscarUsuarioPorEmail(email, callback) {
-        "SELECT id, nombre, email, username FROM usuarios WHERE LOWER(email) = LOWER($1) OR LOWER(username) = LOWER($1)", [email]
+    pool.query("SELECT id, nombre, email FROM usuarios WHERE email = $1", [email])
         .then((result) => callback(null, result.rows[0]))
         .catch((err) => callback(err));
 }
@@ -85,12 +85,6 @@ function eliminarTodasDeUsuario(usuario_id, callback) {
         .catch((err) => callback(err));
 }
 
-function actualizarUsername(usuario_id, username, callback) {
-  pool.query("UPDATE usuarios SET username = $1 WHERE id = $2", [username, usuario_id])
-    .then(() => callback(null))
-    .catch((err) => callback(err));
-}
-
 module.exports = {
     buscarUsuarioPorEmail,
     buscarRelacion,
@@ -99,6 +93,5 @@ module.exports = {
     responderSolicitud,
     getAmigos,
     eliminarAmistad,
-    eliminarTodasDeUsuario,
-      actualizarUsername
+    eliminarTodasDeUsuario
 };

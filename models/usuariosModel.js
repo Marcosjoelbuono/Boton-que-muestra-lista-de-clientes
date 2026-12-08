@@ -1,10 +1,10 @@
 const pool = require("../database/db");
 const crypto = require("crypto");
 
-function crearUsuario(nombre, username, email, password, callback) {
+function crearUsuario(nombre, email, password, callback) {
     pool.query(
-        "INSERT INTO usuarios (nombre, username, email, password) VALUES ($1, $2, $3, $4)",
-        [nombre, username, email, password]
+        "INSERT INTO usuarios (nombre, email, password) VALUES ($1, $2, $3)",
+        [nombre, email, password]
     )
         .then(() => callback(null))
         .catch((err) => callback(err));
