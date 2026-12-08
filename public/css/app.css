@@ -609,3 +609,19 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .nav-pills { transition: none; }
 }
+
+.nav-pills .notification-badge:not([hidden]) {
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #d32f2f;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}

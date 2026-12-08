@@ -15,9 +15,13 @@
 
         <h2>Crear cuenta</h2>
 
-        <form action="/register" method="POST">
+          <% if (typeof mensaje !== "undefined" && mensaje) { %>
+    <p role="alert"><%= mensaje %></p>
+  <% } %>
+<form action="/register" method="POST">
             <input name="nombre" placeholder="Nombre" required>
-            <input type="email" name="email" placeholder="Correo electrónico" required>
+                <input name="username" placeholder="Nombre de usuario único (ej. marcos_23)" pattern="[A-Za-z0-9_]{3,20}" minlength="3" maxlength="20" title="3 a 20 letras, números o guion bajo" required>
+<input type="email" name="email" placeholder="Correo electrónico" required>
             <input type="password" name="password" placeholder="Contraseña" required>
             <button type="submit" class="btn btn-primary">Registrarse</button>
         </form>

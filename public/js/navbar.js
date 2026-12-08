@@ -44,8 +44,30 @@
                                                                                                                                     if (event.matches) closeMenu();
                                                                                                                                       });
                                                                                                                                       })();
-                                                                                                                                      
+
                                                                                                                               })
                                                                                                         }
                                                                                             })
 })
+
+(() => {
+  const badge = document.querySelector(".notification-badge");
+  if (!badge) return;
+
+  const actualizarAviso = async () => {
+    try {
+      const respuesta = await fetch("/notificaciones/no-leidas", { cache: "no-store" });
+      if (!respuesta.ok) return;
+      const { total } = await respuesta.json();
+      const cantidad = Number(total) || 0;
+      badge.hidden = cantidad === 0;
+      badge.textContent = cantidad > 99 ? "99+" : String(cantidad);
+      if (cantidad > 0) badge.setAttribute("aria-label", cantidad + " notificaciones sin leer");
+    } catch (error) {
+      // Mantiene el menú disponible si falla la consulta.
+    }
+  };
+
+  actualizarAviso();
+  window.setInterval(actualizarAviso, 30000);
+})();
