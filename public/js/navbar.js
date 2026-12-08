@@ -53,8 +53,11 @@
       if (!respuesta.ok) return;
       const { total } = await respuesta.json();
       const cantidad = Number(total) || 0;
+      const link = badge.closest("a");
       badge.hidden = cantidad === 0;
       badge.textContent = cantidad > 99 ? "99+" : String(cantidad);
+      link?.classList.toggle("has-notifications", cantidad > 0);
+      if (link) link.setAttribute("aria-label", cantidad > 0 ? `Notificaciones, ${cantidad} sin leer` : "Notificaciones");
       if (cantidad > 0) {
         badge.setAttribute("aria-label", `${cantidad} notificaciones sin leer`);
       }

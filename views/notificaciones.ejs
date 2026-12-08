@@ -26,6 +26,8 @@
                 <span><%= n.mensaje %></span>
                 <% if (n.evento_id) { %>
                     <a href="/eventos/<%= n.evento_id %>">Ver evento</a>
+                <% } else if (n.mensaje.toLowerCase().includes('solicitud de amistad')) { %>
+                    <a href="/amistades">Ver solicitud</a>
                 <% } %>
             </div>
         <% }) %>

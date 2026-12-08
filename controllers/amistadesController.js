@@ -1,4 +1,5 @@
 const Amistades = require("../models/amistadesModel");
+const Notificaciones = require("../models/notificacionesModel");
 
 // Mostrar el panel (amigos + solicitudes pendientes)
 function panelAmistad(req, res) {
@@ -18,7 +19,9 @@ function panelAmistad(req, res) {
 // Buscar por email y enviar solicitud
 function enviarSolicitud(req, res) {
     const usuario_id = req.session.usuario.id;
-    const { email } = req.body;
+    const email = String(req.body.email || "").trim();
+
+    if (!email) return mostrarConMensaje(req, res, "Ingresá un correo o nombre de usuario.");
 
     Amistades.buscarUsuarioPorEmail(email, (err, encontrado) => {
         if (err) return res.status(500).send("Error");
@@ -40,7 +43,16 @@ function enviarSolicitud(req, res) {
 
             Amistades.crearSolicitud(usuario_id, encontrado.id, (err) => {
                 if (err) return res.status(500).send("Error");
-                res.redirect("/amistades");
+                const nombreSolicitante = req.session.usuario.username || req.session.usuario.nombre || "Un usuario";
+                Notificaciones.crearNotificacion(
+                    encontrado.id,
+                    `${nombreSolicitante} te envió una solicitud de amistad`,
+                    null,
+                    (errorNotificacion) => {
+                        if (errorNotificacion) console.error("Error al notificar solicitud de amistad:", errorNotificacion);
+                        res.redirect("/amistades");
+                    }
+                );
             });
         });
     });

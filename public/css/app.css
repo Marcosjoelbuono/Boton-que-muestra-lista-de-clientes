@@ -576,7 +576,7 @@ html {
     position: fixed;
     top: 0;
     bottom: 0;
-    left: 0;
+    right: 0;
     z-index: 999;
     display: flex;
     width: min(82vw, 320px);
@@ -589,8 +589,8 @@ html {
     overflow-y: auto;
     padding: max(84px, calc(env(safe-area-inset-top) + 72px)) 18px 24px;
     background: var(--crema);
-    box-shadow: 8px 0 24px rgb(0 0 0 / 14%);
-    transform: translateX(-105%);
+    box-shadow: -8px 0 24px rgb(0 0 0 / 14%);
+    transform: translateX(105%);
     visibility: hidden;
     transition: transform 220ms ease, visibility 220ms ease;
   }
@@ -624,4 +624,10 @@ html {
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
+}
+
+.nav-pills a.has-notifications {
+  background: #fff1f0;
+  color: #b42318;
+  font-weight: 700;
 }
