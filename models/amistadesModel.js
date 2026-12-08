@@ -2,7 +2,7 @@ const pool = require("../database/db");
 
 // Buscar usuario por email (para pedir amistad)
 function buscarUsuarioPorEmail(email, callback) {
-        "SELECT id, nombre, email, username FROM usuarios WHERE LOWER(email) = LOWER($1) OR LOWER(username) = LOWER($1)", [email]
+            pool.query("SELECT id, nombre, email, username FROM usuarios WHERE LOWER(email) = LOWER($1) OR LOWER(username) = LOWER($1)", [email])
         .then((result) => callback(null, result.rows[0]))
         .catch((err) => callback(err));
 }
