@@ -446,3 +446,66 @@ input:focus, select:focus{
         align-items:flex-start;
     }
 }
+
+/* Ajustes para pantallas pequeñas y contenido multimedia. */
+html {
+  box-sizing: border-box;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+    }
+
+    img,
+    video,
+    iframe,
+    object,
+    embed {
+      max-width: 100%;
+      }
+
+      @media (max-width: 700px) {
+        body {
+            min-width: 320px;
+              }
+
+                .topbar {
+                    padding: 14px 16px;
+                        flex-wrap: wrap;
+                          }
+
+                            .nav-pills {
+                                padding: 12px 16px;
+                                    flex-wrap: wrap;
+                                        gap: 8px;
+                                          }
+
+                                            .contenido {
+                                                width: 100%;
+                                                    max-width: 100%;
+                                                        padding: 16px;
+                                                          }
+
+                                                            form,
+                                                              input,
+                                                                select,
+                                                                  textarea,
+                                                                    button {
+                                                                        max-width: 100%;
+                                                                          }
+
+                                                                            input,
+                                                                              select,
+                                                                                textarea {
+                                                                                    min-width: 0;
+                                                                                      }
+
+                                                                                        .card-item,
+                                                                                          .fila-cliente {
+                                                                                              width: 100%;
+                                                                                                  min-width: 0;
+                                                                                                    }
+                                                                                                    }
+                                                                                                    
