@@ -20,8 +20,8 @@ function register(req, res) {
             console.log("ERROR crearUsuario:", err);
             
               if (err.code === "23505") return res.status(409).render("register", { mensaje: "Ese nombre de usuario ya está ocupado." });
-      return res.status(500).send("Error al crear usuario");
-
+            return res.status(500).send("Error al crear usuario");
+    }
         Usuarios.buscarPorEmail(email, (err, usuario) => {
             if (err || !usuario) {
                 console.log("ERROR buscando usuario recién creado:", err);
