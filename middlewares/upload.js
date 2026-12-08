@@ -1,9 +1,13 @@
 const multer = require("multer");
 const path = require("path");
+const fs = require("fs");
+const uploadsDirectory = path.join(__dirname, "..", "public", "uploads", "comprobantes");
+fs.mkdirSync(uploadsDirectory, { recursive: true });
+
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, "public/uploads/comprobantes");
+        cb(null, uploadsDirectory);
     },
     filename: (req, file, cb) => {
         const usuario_id = req.session.usuario.id;

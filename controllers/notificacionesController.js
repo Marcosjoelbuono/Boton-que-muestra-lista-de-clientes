@@ -12,4 +12,12 @@ function verNotificaciones(req, res) {
     });
 }
 
-module.exports = { verNotificaciones };
+function contarNoLeidas(req, res) {
+  const usuario_id = req.session.usuario.id;
+  Notificaciones.contarNoLeidas(usuario_id, (err, total) => {
+    if (err) return res.status(500).json({ error: "Error al consultar notificaciones" });
+    res.json({ total });
+  });
+}
+
+module.exports = { verNotificaciones, contarNoLeidas };

@@ -10,7 +10,7 @@ function panelAmistad(req, res) {
         Amistades.getSolicitudesPendientes(usuario_id, (err, solicitudes) => {
             if (err) return res.status(500).send("Error");
 
-            res.render("amistades", { amigos, solicitudes, mensaje: null });
+                            res.render("amistades", { amigos, solicitudes, mensaje: null, username: req.session.usuario.username });
         });
     });
 }
@@ -52,7 +52,7 @@ function mostrarConMensaje(req, res, mensaje) {
 
     Amistades.getAmigos(usuario_id, (err, amigos) => {
         Amistades.getSolicitudesPendientes(usuario_id, (err, solicitudes) => {
-            res.render("amistades", { amigos, solicitudes, mensaje });
+                            res.render("amistades", { amigos, solicitudes, mensaje, username: req.session.usuario.username });
         });
     });
 }
@@ -78,10 +78,29 @@ function eliminarAmigo(req, res) {
     });
 }
 
+function cambiarUsername(req, res) {
+  const username = String(req.body.username || "").trim().toLowerCase();
+
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    return mostrarConMensaje(req, res, "Usá entre 3 y 20 letras, números o guion bajo.");
+  }
+
+  Amistades.actualizarUsername(req.session.usuario.id, username, (err) => {
+    if (err && err.code === "23505") {
+      return mostrarConMensaje(req, res, "Ese nombre de usuario ya está ocupado.");
+    }
+    if (err) return res.status(500).send("Error al actualizar el nombre de usuario.");
+
+    req.session.usuario.username = username;
+    mostrarConMensaje(req, res, "Nombre de usuario actualizado.");
+  });
+}
+
 module.exports = {
     panelAmistad,
     enviarSolicitud,
      eliminarAmigo,
-    responderSolicitud
+    responderSolicitud,
+      cambiarUsername
    
 };
