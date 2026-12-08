@@ -1,13 +1,20 @@
 <header class="topbar">
-    <h1>MIS EVENTOS</h1>
-    <div class="brand">CUENTAS CLARA<span class="coin">$</span></div>
+  <h1>MIS EVENTOS</h1>
+  <div class="brand">CUENTAS CLARA<span class="coin">$</span></div>
+  <button class="nav-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="nav-pills" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </header>
 
-<nav class="nav-pills">
-    <a href="/eventos" class="<%= active === 'eventos' ? 'active' : '' %>">Mis eventos</a>
-    <a href="/amistades" class="<%= active === 'amistades' ? 'active' : '' %>">Amistades</a>
-    <a href="/notificaciones" class="<%= active === 'notificaciones' ? 'active' : '' %>">Notificaciones</a>
-    <a href="/historial" class="<%= active === 'historial' ? 'active' : '' %>">Historial</a>
-    <a href="/eliminar-cuenta" class="danger-link <%= active === 'eliminar-cuenta' ? 'active' : '' %>">Eliminar mi cuenta</a>
-    <a href="/logout"> Cerrar sesión</a>
+<button class="nav-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+<nav id="nav-pills" class="nav-pills" aria-label="Navegación principal">
+  <a href="/eventos" class="<%= active === 'eventos' ? 'active' : '' %>">Mis eventos</a>
+  <a href="/amistades" class="<%= active === 'amistades' ? 'active' : '' %>">Amistades</a>
+  <a href="/notificaciones" class="<%= active === 'notificaciones' ? 'active' : '' %>">Notificaciones<span class="notification-badge" aria-label="notificaciones sin leer" hidden></span></a>
+  <a href="/historial" class="<%= active === 'historial' ? 'active' : '' %>">Historial</a>
+  <a href="/eliminar-cuenta" class="danger-link <%= active === 'eliminar-cuenta' ? 'active' : '' %>">Eliminar cuenta</a>
+  <a href="/logout">Cerrar sesión</a>
 </nav>
+
+<script src="/js/navbar.js" defer></script>

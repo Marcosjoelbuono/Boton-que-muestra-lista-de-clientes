@@ -10,13 +10,17 @@ function registerPage(req, res) {
 }
 
 function register(req, res) {
-    const { nombre, email, password } = req.body;
+      const { nombre, username, email, password } = req.body;
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username || "")) {
+    return res.status(400).render("register", { mensaje: "Usá de 3 a 20 letras, números o guion bajo para el usuario." });
+  }
 
-    Usuarios.crearUsuario(nombre, email, password, (err) => {
+      Usuarios.crearUsuario(nombre, username, email, password, (err) => {
         if (err) {
             console.log("ERROR crearUsuario:", err);
-            return res.send("Error al crear usuario");
-        }
+            
+              if (err.code === "23505") return res.status(409).render("register", { mensaje: "Ese nombre de usuario ya está ocupado." });
+      return res.status(500).send("Error al crear usuario");
 
         Usuarios.buscarPorEmail(email, (err, usuario) => {
             if (err || !usuario) {
