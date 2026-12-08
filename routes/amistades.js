@@ -8,5 +8,4 @@ router.post("/amistades/solicitar", amistadesController.enviarSolicitud);
 router.post("/amistades/responder", amistadesController.responderSolicitud);
 router.post("/amistades/eliminar", amistadesController.eliminarAmigo);
 
-router.post("/amistades/username", amistadesController.cambiarUsername);
 module.exports = router;
