@@ -1,4 +1,5 @@
 const pool = require("../database/db");
+const { importeGuardadoACentavos, repartirCentavos, centavosADecimal } = require("../utils/dinero");
 
 // 🔹 Traer todos los clientes
 function getClientes(callback) {
@@ -18,29 +19,76 @@ function addCliente(nombre, deuda, pago, evento_id, usuario_id, callback) {
 }
 
 // 🔹 Borrar cliente
-function deleteCliente(id, callback) {
-    pool.query("DELETE FROM clientes WHERE id = $1", [id])
+function deleteCliente(id, evento_id, callback) {
+    pool.query("DELETE FROM clientes WHERE id = $1 AND evento_id = $2", [id, evento_id])
         .then(() => callback(null))
         .catch((err) => callback(err));
 }
 
 // 🔹 Actualizar pago
-function updatePago(id, pago, callback) {
-    pool.query("UPDATE clientes SET pago = $1 WHERE id = $2", [pago, id])
-        .then(() => callback(null))
+function togglePago(id, evento_id, callback) {
+    pool.query(
+        `UPDATE clientes SET pago = CASE WHEN COALESCE(pago, 0) = 1 THEN 0 ELSE 1 END
+         WHERE id = $1 AND evento_id = $2 RETURNING pago`,
+        [id, evento_id]
+    )
+        .then((result) => callback(null, result.rows[0]))
         .catch((err) => callback(err));
 }
 
-// 🔹 Actualizar deuda
-function updateDeuda(id, deuda, callback) {
+function repartirDeuda(evento_id, totalCentavos, callback) {
+    (async () => {
+        const client = await pool.connect();
+        try {
+            await client.query("BEGIN");
+            const result = await client.query(
+                `SELECT id, COALESCE(pago, 0) AS pago, COALESCE(deuda, 0)::numeric(12,2)::text AS deuda
+                 FROM clientes WHERE evento_id = $1 ORDER BY id FOR UPDATE`,
+                [evento_id]
+            );
+            const filas = result.rows;
+            const pagados = filas.filter((fila) => Number(fila.pago) === 1);
+            const pendientes = filas.filter((fila) => Number(fila.pago) !== 1);
+            const totalPagadoCentavos = pagados.reduce(
+                (suma, fila) => suma + importeGuardadoACentavos(fila.deuda),
+                0
+            );
+            const restanteCentavos = totalCentavos - totalPagadoCentavos;
 
-    console.log("UPDATE:", id, deuda);
+            if (!Number.isSafeInteger(totalPagadoCentavos) || restanteCentavos < 0) {
+                const error = new Error("El total no puede ser menor que los importes ya pagados.");
+                error.code = "TOTAL_BELOW_PAID";
+                throw error;
+            }
+            if (pendientes.length === 0 && restanteCentavos > 0) {
+                const error = new Error("No quedan participantes pendientes para repartir el saldo.");
+                error.code = "NO_PENDING_PARTICIPANTS";
+                throw error;
+            }
+            if (pendientes.length === 0) {
+                await client.query("COMMIT");
+                return 0;
+            }
 
-    pool.query("UPDATE clientes SET deuda = $1 WHERE id = $2", [deuda, id])
-        .then((result) => {
-            console.log("Filas modificadas:", result.rowCount);
-            callback(null);
-        })
+            const cuotas = repartirCentavos(restanteCentavos, pendientes.length);
+            for (let index = 0; index < pendientes.length; index++) {
+                const cuota = centavosADecimal(cuotas[index]);
+                await client.query(
+                    `UPDATE clientes SET deuda = $1
+                     WHERE id = $2 AND evento_id = $3 AND COALESCE(pago, 0) <> 1`,
+                    [cuota, pendientes[index].id, evento_id]
+                );
+            }
+            await client.query("COMMIT");
+            return pendientes.length;
+        } catch (err) {
+            await client.query("ROLLBACK").catch(() => {});
+            throw err;
+        } finally {
+            client.release();
+        }
+    })()
+        .then((cantidad) => callback(null, cantidad))
         .catch((err) => callback(err));
 }
 
@@ -60,6 +108,12 @@ function getMiParticipacion(evento_id, usuario_id, callback) {
         .catch((err) => callback(err));
 }
 
+function getByIdInEvent(id, evento_id, callback) {
+    pool.query("SELECT * FROM clientes WHERE id = $1 AND evento_id = $2", [id, evento_id])
+        .then((result) => callback(null, result.rows[0]))
+        .catch((err) => callback(err));
+}
+
 function ocultarParaUsuario(evento_id, usuario_id, callback) {
     console.log("Intentando ocultar - evento_id:", evento_id, "usuario_id:", usuario_id);
 
@@ -75,13 +129,8 @@ function ocultarParaUsuario(evento_id, usuario_id, callback) {
 }
 
 function actualizarComprobante(id, rutaArchivo, callback) {
-    console.log("Guardando comprobante:", id, rutaArchivo);
-
     pool.query("UPDATE clientes SET comprobante = $1 WHERE id = $2", [rutaArchivo, id])
-        .then((result) => {
-            console.log("Filas afectadas:", result.rowCount);
-            callback(null);
-        })
+        .then(() => callback(null))
         .catch((err) => callback(err));
 }
 
@@ -98,10 +147,11 @@ module.exports = {
     getClientes,
     addCliente,
     deleteCliente,
-    updatePago,
-    updateDeuda,
+    togglePago,
+    repartirDeuda,
     getByEvento,
     getMiParticipacion,
+    getByIdInEvent,
     ocultarParaUsuario,
     actualizarComprobante,
     anonimizarParticipaciones

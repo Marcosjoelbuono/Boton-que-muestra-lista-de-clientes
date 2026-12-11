@@ -1,7 +1,7 @@
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
-const uploadsDirectory = path.join(__dirname, "..", "public", "uploads", "comprobantes");
+const uploadsDirectory = path.join(__dirname, "..", "uploads", "comprobantes");
 fs.mkdirSync(uploadsDirectory, { recursive: true });
 
 

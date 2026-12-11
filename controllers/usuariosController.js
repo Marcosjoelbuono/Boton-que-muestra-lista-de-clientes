@@ -101,14 +101,24 @@ function login(req, res) {
     Usuarios.buscarPorEmail(email, (err, usuario) => {
         if (err) return res.send("Error");
         if (!usuario) return res.render("login", { mensaje: "Usuario no existe" });
-        if (usuario.password !== password) return res.render("login", { mensaje: "Contraseña incorrecta" });
+        Usuarios.validarPassword(password, usuario.password, (errorPassword, valido) => {
+            if (errorPassword) return res.status(500).send("Error al validar la contraseña");
+            if (!valido) return res.render("login", { mensaje: "Contraseña incorrecta" });
 
-        if (usuario.verificado !== 1) {
-            return res.render("login", { mensaje: "Todavía no verificaste tu email. Revisá tu casilla." });
-        }
+            if (usuario.verificado !== 1) {
+                return res.render("login", { mensaje: "Todavía no verificaste tu email. Revisá tu casilla." });
+            }
 
-        req.session.usuario = usuario;
-        res.redirect("/eventos");
+            delete usuario.password;
+            req.session.regenerate((errorSesion) => {
+                if (errorSesion) return res.status(500).send("Error al iniciar sesión");
+                req.session.usuario = usuario;
+                req.session.save((errorGuardado) => {
+                    if (errorGuardado) return res.status(500).send("Error al iniciar sesión");
+                    res.redirect("/eventos");
+                });
+            });
+        });
     });
 }
 

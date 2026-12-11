@@ -11,6 +11,7 @@
 <%- include('partials/navbar', { active: 'eventos' }) %>
 
 <div class="contenido">
+    <% const formatoDinero = valor => new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(valor) || 0); %>
 
     <a href="/eventos" class="volver">⬅ Volver</a>
 
@@ -31,21 +32,20 @@
                 <div class="fila-cliente">
                     <div class="info-izq">
                         <span>• <%= c.nombre %></span>
-                        <span>$<%= c.deuda %></span>
+                        <span>$<%= formatoDinero(c.deuda) %></span>
                         <% if (c.pago == 1) { %>
-                            <span class="badge badge-pagado">✅ Pagó</span>
+                            <span class="badge badge-pagado">✅ Pagado</span>
                         <% } else { %>
                             <span class="badge badge-pendiente">❌ No pagó</span>
                         <% } %>
                         <% if (c.comprobante) { %>
-                            <a href="<%= c.comprobante %>" target="_blank">📎 Ver comprobante</a>
+                            <a href="/eventos/<%= evento.id %>/comprobantes/<%= c.id %>" target="_blank" rel="noopener">📎 Ver comprobante</a>
                         <% } %>
                     </div>
 
                     <div class="acciones">
                         <form action="/eventos/<%= evento.id %>/clientes/pago" method="POST">
                             <input type="hidden" name="id" value="<%= c.id %>">
-                            <input type="hidden" name="pago" value="<%= c.pago %>">
                             <button type="submit" class="btn btn-outline">Cambiar pago</button>
                         </form>
 
@@ -76,9 +76,10 @@
         </form>
 
         <h2>$ Dividir gastos</h2>
+        <p>Ingresá el total del evento. Las cuotas ya pagadas se conservan y se descuentan antes de repartir el saldo pendiente.</p>
 
         <form action="/eventos/<%= evento.id %>/clientes/dividir" method="POST" class="form-inline">
-            <input name="monto" placeholder="Monto a dividir">
+            <input name="monto" type="number" min="0" max="9999999999.99" step="0.01" inputmode="decimal" placeholder="Monto a dividir" required>
             <button type="submit" class="btn btn-outline">Dividir</button>
         </form>
 
@@ -89,10 +90,10 @@
         <% if (miParticipacion) { %>
             <div class="fila-cliente">
                 <div class="info-izq">
-                    <span>Debés: $<%= miParticipacion.deuda %></span>
                     <% if (miParticipacion.pago == 1) { %>
-                        <span class="badge badge-pagado">✅ Pagó</span>
+                        <span class="badge badge-pagado">✅ Pagado</span>
                     <% } else { %>
+                        <span>Debés: $<%= formatoDinero(miParticipacion.deuda) %></span>
                         <span class="badge badge-pendiente">⏳ Pendiente</span>
                     <% } %>
                 </div>
@@ -100,7 +101,7 @@
 
             <% if (miParticipacion.comprobante) { %>
                 <p style="margin-top:15px;">📎 Ya subiste un comprobante:
-                    <a href="<%= miParticipacion.comprobante %>" target="_blank">Ver comprobante actual</a>
+                    <a href="/eventos/<%= evento.id %>/comprobantes/<%= miParticipacion.id %>" target="_blank" rel="noopener">Ver comprobante actual</a>
                 </p>
             <% } %>
 

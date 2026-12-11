@@ -12,10 +12,18 @@ function eliminarCuenta(req, res) {
     const usuario_id = req.session.usuario.id;
     const { password } = req.body;
 
-    if (req.session.usuario.password !== password) {
-        return res.render("eliminar-cuenta", { mensaje: "Contraseña incorrecta" });
-    }
+    Usuarios.buscarPorId(usuario_id, (errorUsuario, usuario) => {
+        if (errorUsuario) return res.status(500).send("Error al validar la cuenta");
+        if (!usuario) return res.redirect("/login");
+        Usuarios.validarPassword(password, usuario.password, (errorPassword, valido) => {
+            if (errorPassword) return res.status(500).send("Error al validar la contraseña");
+            if (!valido) return res.render("eliminar-cuenta", { mensaje: "Contraseña incorrecta" });
+            borrarCuentaValidada(req, res, usuario_id);
+        });
+    });
+}
 
+function borrarCuentaValidada(req, res, usuario_id) {
     Eventos.getEventosCreadosPor(usuario_id, (err, eventos) => {
         if (err) return res.status(500).send("Error");
 

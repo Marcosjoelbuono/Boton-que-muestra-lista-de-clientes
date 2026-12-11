@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const usuariosController = require("../controllers/usuariosController");
 const cuentaController = require("../controllers/cuentaController");
+const { requireAuth } = require("../middlewares/auth");
 router.get("/login", usuariosController.loginPage);
 
 router.get("/register", usuariosController.registerPage);
@@ -14,9 +15,9 @@ router.get("/logout", usuariosController.logout);
 
 router.get("/verificar/:token", usuariosController.verificarCuenta);
 
-router.get("/eliminar-cuenta", cuentaController.mostrarEliminarCuenta);
+router.get("/eliminar-cuenta", requireAuth, cuentaController.mostrarEliminarCuenta);
 
-router.post("/eliminar-cuenta", cuentaController.eliminarCuenta);
+router.post("/eliminar-cuenta", requireAuth, cuentaController.eliminarCuenta);
 
 router.post("/reenviar-verificacion", usuariosController.reenviarVerificacion);
 

@@ -2,6 +2,9 @@ const express = require("express");
 const router = express.Router();
 
 const amistadesController = require("../controllers/amistadesController");
+const { requireAuth } = require("../middlewares/auth");
+
+router.use(requireAuth);
 
 router.get("/amistades", amistadesController.panelAmistad);
 router.post("/amistades/solicitar", amistadesController.enviarSolicitud);

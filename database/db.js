@@ -1,14 +1,11 @@
 require("dotenv").config();
 const { Pool } = require("pg");
+const { migrateLegacyPasswords } = require("../utils/passwords");
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false }
 });
-
-pool.connect()
-    .then(() => console.log("Conectado a PostgreSQL"))
-    .catch((err) => console.error("Error al conectar DB:", err));
 
 // 🔹 Crear tablas si no existen
 async function crearTablas() {
@@ -98,10 +95,25 @@ async function crearTablas() {
   await pool.query("UPDATE usuarios SET username = lower(regexp_replace(nombre, '[^a-zA-Z0-9_]', '', 'g')) || id::text WHERE username IS NULL OR username = ''");
   await pool.query("ALTER TABLE usuarios ALTER COLUMN username SET NOT NULL");
   await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS usuarios_username_unique ON usuarios (LOWER(username))");
+
+    await pool.query(`
+        DO $$
+        DECLARE tipo_deuda TEXT;
+        BEGIN
+            SELECT format_type(atttypid, atttypmod) INTO tipo_deuda
+            FROM pg_attribute
+            WHERE attrelid = 'clientes'::regclass AND attname = 'deuda' AND NOT attisdropped;
+            IF tipo_deuda IS DISTINCT FROM 'numeric(12,2)' THEN
+                ALTER TABLE clientes
+                ALTER COLUMN deuda TYPE NUMERIC(12,2)
+                USING ROUND(COALESCE(deuda, 0)::numeric, 2);
+            END IF;
+        END $$;
+    `);
+    await migrateLegacyPasswords(pool);
+    console.log("Conectado a PostgreSQL; tablas y contraseñas verificadas");
 }
 
-crearTablas()
-    .then(() => console.log("Tablas verificadas/creadas"))
-    .catch((err) => console.error("Error al crear tablas:", err));
+pool.ready = crearTablas();
 
 module.exports = pool;

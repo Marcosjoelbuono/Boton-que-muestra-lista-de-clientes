@@ -1,11 +1,13 @@
 const pool = require("../database/db");
 const crypto = require("crypto");
+const { hashPassword, verifyPassword } = require("../utils/passwords");
 
 function crearUsuario(nombre, username, email, password, callback) {
-    pool.query(
-        "INSERT INTO usuarios (nombre, username, email, password) VALUES ($1, $2, $3, $4)",
-        [nombre, username, email, password]
-    )
+    hashPassword(password)
+        .then((passwordHash) => pool.query(
+            "INSERT INTO usuarios (nombre, username, email, password) VALUES ($1, $2, $3, $4)",
+            [nombre, username, email, passwordHash]
+        ))
         .then(() => callback(null))
         .catch((err) => callback(err));
 }
@@ -19,6 +21,12 @@ function buscarPorEmail(email, callback) {
 function buscarPorId(id, callback) {
     pool.query("SELECT * FROM usuarios WHERE id = $1", [id])
         .then((result) => callback(null, result.rows[0]))
+        .catch((err) => callback(err));
+}
+
+function validarPassword(password, passwordHash, callback) {
+    verifyPassword(password, passwordHash)
+        .then((valido) => callback(null, valido))
         .catch((err) => callback(err));
 }
 
@@ -49,10 +57,11 @@ function guardarTokenReset(email, callback) {
 }
 
 function resetearPassword(token, nuevaPassword, callback) {
-    pool.query(
-        "UPDATE usuarios SET password = $1, token_reset = NULL WHERE token_reset = $2 RETURNING id",
-        [nuevaPassword, token]
-    )
+    hashPassword(nuevaPassword)
+        .then((passwordHash) => pool.query(
+            "UPDATE usuarios SET password = $1, token_reset = NULL WHERE token_reset = $2 RETURNING id",
+            [passwordHash, token]
+        ))
         .then((result) => callback(null, result.rows[0]))
         .catch((err) => callback(err));
 }
@@ -67,6 +76,7 @@ module.exports = {
     crearUsuario,
     buscarPorEmail,
     buscarPorId,
+    validarPassword,
     guardarTokenVerificacion,
     verificarPorToken,
     guardarTokenReset,

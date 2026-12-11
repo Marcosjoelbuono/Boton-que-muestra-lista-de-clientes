@@ -1,21 +1,35 @@
-require("./database/db");
+const pool = require("./database/db");
 const dns = require("dns");
 dns.setDefaultResultOrder("ipv4first");
+const crypto = require("crypto");
 const session = require("express-session");
 const express = require("express");
 const path = require("path");
 const app = express();
 
+app.set("trust proxy", 1);
+
 // Middlewares
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+const isProduction = process.env.NODE_ENV !== "development";
+const sessionSecret = process.env.SESSION_SECRET || (isProduction ? null : crypto.randomBytes(48).toString("hex"));
+if (!sessionSecret) throw new Error("SESSION_SECRET debe configurarse en el entorno de producción");
+
 app.use(session({
-    secret: "cuentasclaras123",
+    secret: sessionSecret,
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: isProduction,
+        maxAge: 24 * 60 * 60 * 1000
+    }
 }));
 
 // Archivos estáticos
+app.use("/uploads/comprobantes", (req, res) => res.sendStatus(404));
 app.use(express.static(path.join(__dirname, "public")));
 
 // Motor de vistas
@@ -39,12 +53,6 @@ const notificacionesRoutes = require("./routes/notificaciones");
 app.use(notificacionesRoutes);
 
 const { borrarEventosViejos } = require("./utils/limpieza");
-// Corre una vez al arrancar el servidor...
-borrarEventosViejos();
-// ...y después cada 24 horas mientras el servidor esté prendido
-setInterval(borrarEventosViejos, 24 * 60 * 60 * 1000);
-
-
 // Página principal (opcional)
 app.get("/", (req, res) => {
     res.redirect("/login");
@@ -53,7 +61,13 @@ app.get("/", (req, res) => {
 // Puerto
 const PORT = process.env.PORT || 3000;
 
-
-app.listen(PORT, () => {
-    console.log(`Servidor iniciado en http://localhost:${PORT}`);
-});
+pool.ready
+    .then(() => {
+        borrarEventosViejos();
+        setInterval(borrarEventosViejos, 24 * 60 * 60 * 1000);
+        app.listen(PORT, () => console.log(`Servidor iniciado en http://localhost:${PORT}`));
+    })
+    .catch((err) => {
+        console.error("No se pudo iniciar la aplicación:", err);
+        process.exitCode = 1;
+    });

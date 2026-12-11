@@ -33,34 +33,19 @@ function createEvento(req, res) {
 const Amistades = require("../models/amistadesModel");
 
 function getEvento(req, res) {
-
     const id = req.params.id;
     const usuarioLogueado = req.session.usuario.id;
-
-    Eventos.getEvento(id, (err, evento) => {
-
-        if (err) {
-            console.log("ERROR Eventos.getEvento:", err);
-            return res.status(500).send("Error");
-        }
-
-        const esCreador = evento.creador_id === usuarioLogueado;
-
-        if (esCreador) {
-            Clientes.getByEvento(id, (err, clientes) => {
-                if (err) return res.status(500).send("Error");
-
-                Amistades.getAmigos(usuarioLogueado, (err, amigos) => {
-                    if (err) return res.status(500).send("Error");
-                    res.render("evento", { evento, clientes, esCreador, miParticipacion: null, amigos });
-                });
-            });
-        } else {
-            Clientes.getMiParticipacion(id, usuarioLogueado, (err, miParticipacion) => {
-                if (err) return res.status(500).send("Error");
-                res.render("evento", { evento, clientes: [], esCreador, miParticipacion, amigos: [] });
-            });
-        }
+    const evento = req.evento;
+    const esCreador = req.esCreador;
+    if (!esCreador) {
+        return res.render("evento", { evento, clientes: [], esCreador: false, miParticipacion: req.participacion, amigos: [] });
+    }
+    Clientes.getByEvento(id, (err, clientes) => {
+        if (err) return res.status(500).send("Error");
+        Amistades.getAmigos(usuarioLogueado, (errorAmigos, amigos) => {
+            if (errorAmigos) return res.status(500).send("Error");
+            res.render("evento", { evento, clientes, esCreador: true, miParticipacion: null, amigos });
+        });
     });
 }
 
