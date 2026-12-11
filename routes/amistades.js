@@ -4,12 +4,10 @@ const router = express.Router();
 const amistadesController = require("../controllers/amistadesController");
 const { requireAuth } = require("../middlewares/auth");
 
-router.use(requireAuth);
+router.get("/amistades", requireAuth, amistadesController.panelAmistad);
+router.post("/amistades/solicitar", requireAuth, amistadesController.enviarSolicitud);
+router.post("/amistades/responder", requireAuth, amistadesController.responderSolicitud);
+router.post("/amistades/eliminar", requireAuth, amistadesController.eliminarAmigo);
 
-router.get("/amistades", amistadesController.panelAmistad);
-router.post("/amistades/solicitar", amistadesController.enviarSolicitud);
-router.post("/amistades/responder", amistadesController.responderSolicitud);
-router.post("/amistades/eliminar", amistadesController.eliminarAmigo);
-
-router.post("/amistades/username", amistadesController.cambiarUsername);
+router.post("/amistades/username", requireAuth, amistadesController.cambiarUsername);
 module.exports = router;

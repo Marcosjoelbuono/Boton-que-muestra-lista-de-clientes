@@ -5,19 +5,17 @@ const eventosController = require("../controllers/eventosController");
 const { requireAuth } = require("../middlewares/auth");
 const { cargarEvento } = require("../middlewares/eventAccess");
 
-router.use(requireAuth);
-
 // ver eventos
-router.get("/eventos", eventosController.getEventos);
+router.get("/eventos", requireAuth, eventosController.getEventos);
 
 // crear evento
-router.post("/eventos", eventosController.createEvento);
+router.post("/eventos", requireAuth, eventosController.createEvento);
 
 // entrar a evento
-router.get("/eventos/:id", cargarEvento, eventosController.getEvento);
+router.get("/eventos/:id", requireAuth, cargarEvento, eventosController.getEvento);
 
-router.post("/eventos/:id/delete", cargarEvento, eventosController.deleteEvento);
+router.post("/eventos/:id/delete", requireAuth, cargarEvento, eventosController.deleteEvento);
 
-router.get("/historial", eventosController.verHistorial);
+router.get("/historial", requireAuth, eventosController.verHistorial);
 
 module.exports = router;

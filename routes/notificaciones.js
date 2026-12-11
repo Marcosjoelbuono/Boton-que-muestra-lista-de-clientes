@@ -3,9 +3,7 @@ const router = express.Router();
 const notificacionesController = require("../controllers/notificacionesController");
 const { requireAuth } = require("../middlewares/auth");
 
-router.use(requireAuth);
+router.get("/notificaciones", requireAuth, notificacionesController.verNotificaciones);
 
-router.get("/notificaciones", notificacionesController.verNotificaciones);
-
-router.get("/notificaciones/no-leidas", notificacionesController.contarNoLeidas);
+router.get("/notificaciones/no-leidas", requireAuth, notificacionesController.contarNoLeidas);
 module.exports = router;
